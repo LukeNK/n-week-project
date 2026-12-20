@@ -1,5 +1,5 @@
 ---
-layout: draft
+layout: chapter
 title: Series
 prerequisites:
     - m-limit
@@ -53,11 +53,6 @@ We then have **the alternating series**, which is when the terms alternate betwe
     \sum (-1)^{i}a_i \text{ or } \sum (-1)^{i}a_i
 </eq>
 
-A **power series** is another series that we happen to have a lot of information about it. Note that despite it looks like it, the variable $x$ would not be changing across each term in the series (which something that we are probably used to).
-<eq>
-    \sum c_n (x-a)^n
-</eq>
-
 ### Convergence and divergence
 #### Definition
 In the study of infinite series, we (to be precise, mathematicians) wants to consider whether a series **converges** or **diverges**. A series converges when, even if you add an infinite number of terms, it still approaches a number.
@@ -67,8 +62,8 @@ In the study of infinite series, we (to be precise, mathematicians) wants to con
 
 In a similar sense, a series is **absolutely converges** when it converges even when we take the absolute value of each terms. On the contrary, a series is **conditionally converges** if the absolute value series diverges<note>If the series itself is convergent.</note>.
 <eq>
-	   \sum a_i &\text{ absolutely converges when } \sum |a_i| = S \\
-	   \sum a_i &\text{ conditonally converges when } \sum |a_i| \text{ diverges}
+	\sum a_i &\text{ absolutely converges when } \sum |a_i| = S \\
+	\sum a_i &\text{ conditonally converges when } \sum |a_i| \text{ diverges}
 </eq>
 
 We can also deduct the reverse relationship: if you have a series that is absolutely convergent, then the "original" series is convergent.
@@ -79,7 +74,7 @@ We can also deduct the reverse relationship: if you have a series that is absolu
 #### Basic tests
 The first test you can do is to check whether **the sequence are decreasing or not**. If it is increasing, then clearly the sum is also going to infinity, so we can quickly say that it is divergent. You can also use derivative to prove this by showing that $f'(x) < 0$. Note that because this test is only showing the convergence series, you can use the limit test if you are feeling comfortable with fractions (will be shown later in this section).
 <eq>
-    a_{n+1} > a_n > 0 \Rightarrow \sum a_n \text{ diverges} 
+    a_{n+1} > a_n > 0 \Rightarrow \sum a_n \text{ diverges}
 </eq>
 
 A more general and powerful version of that theorem can be used with **test for divergent**: if the limit of a general term approaches to infinity but the result do not exist or not equal to zero, then the series diverges.
@@ -116,7 +111,7 @@ Therefore, chose your lower bound of the integral wisely to ensure that you can 
 	\lim_{i\to\infty} |a_i| = 0 \text{ and } a_{i+1} < a_{i} \text{ for all } n \leq k
 </eq>
 
-**The ratio test** allows us to test for absolute convergence or divergence; however, when the result is equals to one, it is undefined and you must proceed with a different test. It is a bit intuitive so see why: if the next term grows faster than the previous term, the ratio will become less than one, making the series converge. Note that this test is inconclusive 
+**The ratio test** allows us to test for absolute convergence or divergence; however, when the result is equals to one, it is undefined and you must proceed with a different test. It is a bit intuitive so see why: if the next term grows faster than the previous term, the ratio will become less than one, making the series converge. Note that this test is inconclusive
 <eq>
 	\lim_{i\to\infty} \left|\frac{a_{i+1}}{a_i}\right| < 1 &\Rightarrow \text{absolute convergent} \\
 	\lim_{i\to\infty} \left|\frac{a_{i+1}}{a_i}\right| > 1 &\Rightarrow \text{divergent}
@@ -155,9 +150,6 @@ So when the limit grows to infinity, that means our unknown is growing faster, s
 <eq>
 	\text{If } \lim_{i\to\infty}\frac{a_i}{b_i} = \infty \text{ and } \sum b_i \text{ diverges } \Rightarrow \sum a_i \text{ diverges}
 </eq>
-
-#### Power series
-A power series has an interval of convergence where the series converges if $x$ is within it. So the half the length of that interval will be the **radius of convergence**. We also happen to know that $a$ is the **centre of convergence**.
 
 And going back to the rules of addition: if one of the series diverges, then if we add another series, it will still diverges. When solving exercises related to series, we are mostly trying to simplify the problems down to the known series form. After that, you can simply apply the necessary tests to draw a conclusion for the convergence / divergence of the series.
 
