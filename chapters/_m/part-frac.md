@@ -1,6 +1,8 @@
 ---
 layout: chapter
 title: Partial Fraction
+prerequisites:
+    - m-exp
 ---
 
 ### Decomposition
