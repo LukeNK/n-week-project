@@ -78,3 +78,5 @@ If you multiply the potential by the interested charge, you will have the potent
 <eq>
     1\text{ eV} = 1.6 \times 10^{-19} \text{ J}
 </eq>
+
+One last thing for this introductory chapter: electricity in circuits is mostly about creating a potential difference, which is just creating a "cliff" for the potential energy to convert into something else. Therefore, the electric charge electricity is the equivalence of mass in gravity. So a hydro dam to convert water's gravitational potential energy into electricity to "lift" the electric charges and create a potential difference. That potential difference will then "fall" down an electric "dam" to turn the electrical potential energy into a different form of energy
