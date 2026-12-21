@@ -17,12 +17,12 @@ There are a few energy types:
 
 And we have not accounted for all of the energy! Scientists have drawn a concept of dark energy, which they acredited it to the expansion of universe.
 
-When we consider of energy, we think of a **system**. A system is a "boundary" of the energy. In simpler words, a system is just the particular object that you are concerning. To the change of the total energy of the system, we will will need to either send energy to the system from the environment. All of that can be summarized to the **first law of the thermodynamic**:
+When we consider of energy, we think of a **system**. A system is a "boundary" of the energy. In simpler words, a system is just the particular objects that you are concerning. To the change of the total energy of the system, we will will need to either send energy to the system from the environment. All of that can be summarized to the **first law of the thermodynamic**:
 <eq>
     W_{ext} + Q = \Delta E_{sys}
 </eq>
 
-In that equation, the external work done from the environment *to* the system $W_{ext} add with the introduced heart $Q$ will change the total energy of the system $\Delta E_{sys}$. When doing that equation, you can simply consider
+In that equation, the external work done from the environment *to* the system $W_{ext}$ add with the introduced heart $Q$ will change the total energy of the system $\Delta E_{sys}$. When doing that equation, you can simply consider
 
 ### Work
 Energy is a "cheatcode" for us to skip considering all of the forces; however, we can still make a connection between force and energy. So if a constant force moves an object, we can then deduct the work it has done with:
