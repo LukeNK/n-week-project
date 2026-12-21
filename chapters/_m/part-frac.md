@@ -1,5 +1,5 @@
 ---
-layout: draft
+layout: chapter
 title: Partial Fraction
 ---
 
@@ -37,15 +37,13 @@ Wait what? Why are we combining everything back again? Actually, it is because n
     &= A(x-1) + B(x+1)
 \end{aligned}\\]
 
-The rigorous steps are like this, where you simply remove x and solve for A and B:
+Here, one trick to solve this equation is by equating $x$ to a convenient number so that you can cancel the terms. For example, in our case, you can equate $x=1$ and $x=-1$ to get two separate equations:
 \\[
-    0x + 1 = Ax - A + Bx + B \Rightarrow\begin{cases}
-        0x = Ax + Bx \\\\\
-        1 = -A + B
+    \begin{cases}
+        1 = B(1+1) \\\\\
+        1 = A(-1-1)
     \end{cases}
 \\]
-
-However, we do not have much time inside the tests room, so we simply pick out all of the coefficients with the degree zero, degree one, and degree two, and so on from each side, and then equate them together. We simply find all of the $x^n$ and then match them with the necessary coefficient, then put all of the coefficients into the same line in the system of equation.
 <!-- Add illustration of the picking process -->
 
 At the end, your system of equation should give:
