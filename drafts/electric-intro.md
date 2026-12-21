@@ -17,14 +17,14 @@ To calculate the force between two charged object, you will see that the **Coulo
 
 The contant $k$ in SI units has the value of:
 <eq>
-    k = 8.99 \times 10^9 \text{N}\cdot\text{m}^2\cdot C^{-2}
+    k = 8.99 \times 10^9 \text{ N}\cdot\text{m}^2\cdot C^{-2}
 </eq>
 
 One important thing to distinguish between gravity and electricity is that the electric charge can be negative, making the force between two charged oppositely charged object pushing pushing them rather than pulling. Because this is the magnitude of the force from one charge to another, you can simply say that a negative force simply point the opposite way. It is also important to realize that an object that have no charge, so it creates no electric charge interaction with other charged objects.
 
 The smallest possive amount of charge an object can have is the equivalence of one electron. This is because an object can only gain / lose charge by the transfer of an electron, so we can say that electric charge is **quantized**. This means that the electric charge can only exit in multiples of the **elementary charge** (equal to the charge of one electron):
 <eq>
-    e = 1.602\times 10^{-19}\text{C}
+    e = 1.602\times 10^{-19}\text{ C}
 </eq>
 
 Note that an electron will have the charge of $-e$ because it has a negative charge.
@@ -38,6 +38,9 @@ One thing that makes electricity much more confusing than gravity is that we sud
 <eq>
     E = k\frac{Q}{r^2}
 </eq>
+
+You must also remember to keep track of the direction of the field: by convention, the fields goes from positive to negative. So if your interested object is positive, it will follow the field lines; if your charge if negative, it will move against the field line.
+<!-- Illustration of direction -->
 
 ### Static electricity
 When you rub two objects with different material against each other, friction will create an opportunity for electrons to move between them. This is a form of static electricity because now the object was charged through the **triboelectric effect**. This happens because some material are more willingly to give electrons than others. This is the foundation definition of conductors (objects that easily let electrons move through them) and insulators (objects that hardly let electrons move through them).
@@ -54,3 +57,24 @@ The guiding principle to all of the observations above is called the **Law of co
 </quote>
 
 ### Electric potential
+Let's start with potential energy: we all notice that $E$ depends on your position relative to the charge. So that means that you have energy depends on your position, which is the definition of potential energy! For the introduction level, we will assume that the electrical field is constant, in which case the **electrical potential energy** between two points is:
+<eq>
+    U = -qEd
+</eq>
+
+<!-- Illustration of two plates -->
+
+In that equation, $q$ is the electrical charge of the interested object and $d$ is the displacement between two points. Once again, the Author cannot stress this enough: you will need to keep track of the direction by yourself. The negative sign is there to indicate one important aspect: only different sign charges can attract each other.
+
+Such quantity is quite useful, but we can generalize it further! This is where the **potential difference** comes in handy: it shows you the potential at a point. This is also known as **voltage** with the unit volt:
+<eq>
+    V = \frac{U}{q} = -Ed
+</eq>
+
+If you multiply the potential by the interested charge, you will have the potential energy. Usually, the SI unit for energy is joule, but it is too big for electricity. Therefore, we use the unit electro volt (eV), which is defined as the energy of an electron with the potential difference of 1 V.
+<eq>
+    U = qV
+</eq>
+<eq>
+    1\text{ eV} = 1.6 \times 10^{-19} \text{ J}
+</eq>
