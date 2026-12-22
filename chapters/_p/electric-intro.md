@@ -20,7 +20,7 @@ The contant $k$ in SI units has the value of:
     k = 8.99 \times 10^9 \text{ N}\cdot\text{m}^2\cdot C^{-2}
 </eq>
 
-One important thing to distinguish between gravity and electricity is that the electric charge can be negative, making the force between two charged oppositely charged object pushing pushing them rather than pulling. Because this is the magnitude of the force from one charge to another, you can simply say that a negative force simply point the opposite way. It is also important to realize that an object may have no charge, so it may have no electric charge interaction with other charged objects.
+One important thing to distinguish between gravity and electricity is that the electric charge can be negative and the force between two charged objects can be negative. Because this is the magnitude of the force from one charge to another, you can simply say that a negative force simply point the opposite way (or it becomes a pushing force rather than pulling). It is also important to realize that an object may have no charge, so it may have no electric charge interaction with other charged objects.
 
 The smallest possive amount of charge an object can have is the equivalence of one electron. This is because an object can only gain / lose charge by the transfer of an electron, so we can say that electric charge is **quantized**. This means that the electric charge can only exit in multiples of the **elementary charge** (equal to the charge of one electron):
 <eq>
