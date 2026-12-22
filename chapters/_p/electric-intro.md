@@ -46,10 +46,28 @@ You must also remember to keep track of the direction of the field: by conventio
 When you rub two objects with different material against each other, friction will create an opportunity for electrons to move between them. This is a form of static electricity because now the object was charged through the **triboelectric effect**. This happens because some material are more willingly to give electrons than others. This is the foundation definition of conductors (objects that easily let electrons move through them) and insulators (objects that hardly let electrons move through them).
 
 Another possible method to charge an object is through **conduction** where you touch two objects to transfer electrons between them. Obviously, this mostly happens between two conductors so that the electrons can actually move. The electrons will move in a way that ensures that they are equally spaced across the two objects because the electrons repulse against each other. Note that now, even when we take the objects apart, they still keep the electrons and making them become charged individually.
-<!-- Illustration of equally spaced electrons -->
+<div class="figure">
+    <figure>
+        <img src="{{ site.url }}/figures/p/2.png">
+        <figcaption>Touching two objects to start conducting the electrons</figcaption>
+    </figure>
+    <figure>
+        <img src="{{ site.url }}/figures/p/3.png">
+        <figcaption>The electrons are equally distributed</figcaption>
+    </figure>
+</div>
 
 The third form of static electricity is **induction** which needs a bit more explaination. When one charged object come close to another object, an imbalance of electrons between the different sides of the objects. In this method, the electrons were rearranged inside the object itself in a way to the approaching surface have a negative charge (because opposite charges attract each other).
-<!-- Maybe a visualization for the three methods? -->
+<div class="figure">
+    <figure>
+        <img src="{{ site.url }}/figures/p/4.png">
+        <figcaption>Induction is when two objects come close but do not touch each other</figcaption>
+    </figure>
+    <figure>
+        <img src="{{ site.url }}/figures/p/5.png">
+        <figcaption>One object becomes polarized with two charged ends, even when the net electrons in it is still the same</figcaption>
+    </figure>
+</div>
 
 The guiding principle to all of the observations above is called the **Law of conservation of electric charge**:
 <quote>
