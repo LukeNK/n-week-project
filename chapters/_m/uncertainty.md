@@ -15,9 +15,9 @@ When you measure something, you will introduce some uncertainty in your calculat
 That means the Author could be as tall as 1.95 m or as short as 1.45 m. However, you need to make an appropriate justification for the uncertainty that you get. So therefore, we will start with how uncertainty starts: from measurements.
 
 #### Reading uncertainty
-When you read a value of a mechanical scale, you will be off by a tiny amount because there are gaps between the divisions. Take <a href="#fig-p2"></a> for example.
+When you read a value of a mechanical scale, you will be off by a tiny amount because there are gaps between the divisions. Take <a href="#fig-m14"></a> for example.
 <figure>
-    <img src="{{ site.url }}/figures/p/2.png" style="max-height: 10rem;">
+    <img src="{{ site.url }}/figures/m/14.png" style="max-height: 10rem;">
     <figcaption>Reading from a ruler</figcaption>
 </figure>
 
@@ -30,7 +30,7 @@ That would be the end for most of the scales but for rulers, there is also one s
     2 \times \left(\frac{1}{4}\text{the smallest division}\right) = \frac{1}{2}\text{the smallest division}
 </eq>
 
-Therefore, we could obtain the value for <a href="#fig-p2"></a> as 6.7 ± 0.5 cm.
+Therefore, we could obtain the value for <a href="#fig-m14"></a> as 6.7 ± 0.5 cm.
 
 #### Physical uncertainty
 If you were to measure the someone's height, there is an uncertainty comes from the fact that hair is fluffy which adds a few milimeters to their height. Or if you are trying to measure the diameter of a circle, you may misplace the ruler so that your measurement is a bit smaller than the actual diameter. Of course, you might try to shave everybody's hair from the first example but for an obvious reason, that is not available, so you would accept that as a physical uncertainty.
