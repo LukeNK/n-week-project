@@ -1,6 +1,8 @@
 ---
 layout: chapter
 title: Trigonometric Functions
+prerequisites:
+    - m-exp
 ---
 
 ### Basic from a right triangle

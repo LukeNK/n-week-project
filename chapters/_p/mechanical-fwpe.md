@@ -1,6 +1,8 @@
 ---
 layout: chapter
 title: Mechanical Force, Work, Power, and Energy
+prerequisites:
+    - m-exp
 ---
 This is a chapter to distinguish the four concepts and draw a connection between them. This chapter concerns mechanical physics so you might need to look somewhere else for thermal and electrical energy.
 

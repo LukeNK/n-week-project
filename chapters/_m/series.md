@@ -2,7 +2,7 @@
 layout: chapter
 title: Series
 prerequisites:
-    - m-limit
+    - m-integral
 ---
 
 ### Series
