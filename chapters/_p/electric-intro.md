@@ -20,7 +20,7 @@ The contant $k$ in SI units has the value of:
     k = 8.99 \times 10^9 \text{ N}\cdot\text{m}^2\cdot C^{-2}
 </eq>
 
-One important thing to distinguish between gravity and electricity is that the electric charge can be negative, making the force between two charged oppositely charged object pushing pushing them rather than pulling. Because this is the magnitude of the force from one charge to another, you can simply say that a negative force simply point the opposite way. It is also important to realize that an object that have no charge, so it creates no electric charge interaction with other charged objects.
+One important thing to distinguish between gravity and electricity is that the electric charge can be negative, making the force between two charged oppositely charged object pushing pushing them rather than pulling. Because this is the magnitude of the force from one charge to another, you can simply say that a negative force simply point the opposite way. It is also important to realize that an object may have no charge, so it may have no electric charge interaction with other charged objects.
 
 The smallest possive amount of charge an object can have is the equivalence of one electron. This is because an object can only gain / lose charge by the transfer of an electron, so we can say that electric charge is **quantized**. This means that the electric charge can only exit in multiples of the **elementary charge** (equal to the charge of one electron):
 <eq>
@@ -45,7 +45,7 @@ You must also remember to keep track of the direction of the field: by conventio
 ### Static electricity
 When you rub two objects with different material against each other, friction will create an opportunity for electrons to move between them. This is a form of static electricity because now the object was charged through the **triboelectric effect**. This happens because some material are more willingly to give electrons than others. This is the foundation definition of conductors (objects that easily let electrons move through them) and insulators (objects that hardly let electrons move through them).
 
-Another possible method to charge an object is through **conduction** where you touch two objects to transfer electrons between them. Obviously, this mostly happens between two conductors so that the electrons can actually move. The electrons will move in a way that ensures that they are equally spaced across the two objects because the electrons repulse against each other.
+Another possible method to charge an object is through **conduction** where you touch two objects to transfer electrons between them. Obviously, this mostly happens between two conductors so that the electrons can actually move. The electrons will move in a way that ensures that they are equally spaced across the two objects because the electrons repulse against each other. Note that now, even when we take the objects apart, they still keep the electrons and making them become charged individually.
 <!-- Illustration of equally spaced electrons -->
 
 The third form of static electricity is **induction** which needs a bit more explaination. When one charged object come close to another object, an imbalance of electrons between the different sides of the objects. In this method, the electrons were rearranged inside the object itself in a way to the approaching surface have a negative charge (because opposite charges attract each other).
