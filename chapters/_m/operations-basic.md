@@ -1,5 +1,5 @@
 ---
-layout: draft
+layout: chapter
 title: Basic Math Operations
 ---
 <!-- Maybe this requires another chapter about numbers, where we introduce negative number, reciprocals, fractions, decimal, etc... -->
