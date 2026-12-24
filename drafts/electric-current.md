@@ -12,18 +12,27 @@ After learning about how a single charge can generate energy, let's use the same
 
 However, we need something that is substaintial. Of course, we can easy drop 1 kg of sand to get the same energy as 1 kg of water, but one of them are easier to transport and move around than the other. It is similar in electricity: we realized that it is easier to move the electrons around in a material, so our electrical principles are about the motion of electrons. Of course, there are a lot of reasons for why making electricity based on electrons movement is a good idea but they are out of scope for this chapter.
 
-So in simple words, a **current** is a stream of electrons, continuously and consistently move through _something_. The way to measure a current is to measure the amount of things that move through a point in a period of time. Therefore, the unit of current is defined as ampere, which is the equivalent of 1 coulomb per second.
+So in simple words, a **current** is a flow of electrons, continuously and consistently move through _something_. The way to measure a current is to measure the amount of things that move through a point in a period of time. Therefore, the unit of current is defined as ampere, which is the equivalent of 1 coulomb per second.
 <eq>
     I = q/t
 </eq>
 
-Now we can start seeing how voltage can ties things together in electricity. Because current tells you how many charges that pass through a point and voltage tells you how much energy per charge at that point, multiply them together can give you the amount of energy per time unit that will be created because of a current. This is the basis of **Watt's Law**:
+Now we can start seeing how voltage can ties things together in electricity. Because current tells you how many charges that pass through a point and voltage tells you how much energy per charge at that point, multiply them together can give you the amount of energy per time unit that will be created because of a current. This is the basis of **Watt's Law** to calculate power:
 <eq>
     P = IV
 </eq>
 
 ### Circuit
+A complete circuit is simply a cycle of charge.
+
 Ohm Law
+<eq>
+    R = V / I
+</eq>
 
 Extention of Watt's Law:
     P = IV = I^2 R = \frac{V^2}{R}
+
+### Resistance: series and parallel
+
+### Kirchhoff's rules
