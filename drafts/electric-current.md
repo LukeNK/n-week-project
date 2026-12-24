@@ -23,15 +23,16 @@ Now we can start seeing how voltage can ties things together in electricity. Bec
 </eq>
 
 ### Circuit
-A complete circuit is simply a cycle of charge.
+A complete circuit is simply a loop of charges flowing around. This is one of the important idea of electrical circuits: the charge must be able to go back to where it started in order to create a sustainable flow. If the charges cannot come back to where it started, eventually you will run out of charges to create power!
 
-Ohm Law
 <eq>
     R = V / I
 </eq>
 
 Extention of Watt's Law:
     P = IV = I^2 R = \frac{V^2}{R}
+
+Note that in a circuit, the voltage is the potential difference between two points, while current the amount of charges that pass through one particular point. Furthermore, current is "dependent" on the voltage and the resistance. In a close circuit, the energy does not come from a component "eating" a charge but rather slowing the charge down to get its kinetic energy.
 
 ### Resistance: series and parallel
 
