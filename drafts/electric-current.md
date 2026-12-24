@@ -21,3 +21,9 @@ Now we can start seeing how voltage can ties things together in electricity. Bec
 <eq>
     P = IV
 </eq>
+
+### Circuit
+Ohm Law
+
+Extention of Watt's Law:
+    P = IV = I^2 R = \frac{V^2}{R}
