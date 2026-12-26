@@ -228,14 +228,14 @@ figcaption {
 /* tables */
 table {
     margin: auto;
-    min-width: 20rem;
+    width: 100%;
     border-collapse: collapse;
     font-size: inherit;
 }
 table caption {
     margin-top: 1rem;
-    caption-side: bottom;
     font-style: italic;
+    text-align: left;
 }
 th {
     background-color: black;

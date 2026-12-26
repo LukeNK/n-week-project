@@ -22,7 +22,8 @@ aside > * {
     padding: 0;
 }
 
-aside figcaption {
+aside figcaption,
+aside table caption {
     margin: 0;
 }
 
@@ -31,4 +32,9 @@ h1, h2, data, .figure,
 .full-width {
     clear: right;
     margin-right: calc(-1 * var(--empty-margin));
+}
+
+table.full-width {
+    margin: 0;
+    width: calc(100% + var(--empty-margin));
 }
