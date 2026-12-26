@@ -187,6 +187,7 @@ a {
 aside {
     /* border-left: 0.25rem solid black; */
     padding-left: 0.5rem;
+    margin-top: 1rem;
     margin-left: 1rem;
     font-size: 0.9rem;
     cursor: pointer;
