@@ -25,12 +25,13 @@ document.querySelectorAll('eq, h2:not([noNumber])').forEach(e => {
         \\begin{equation*}\\begin{aligned} ${e.innerHTML} \\end{aligned}\\end{equation*}`;
 
     let id = e.id,
+        name = e.getAttribute('name') || '',
         ref = `${chapter}.${count}`,
         aside = document.createElement('aside'),
         desc = e.querySelector('aside');
 
     aside.id = `eq-${ref}`;
-    aside.innerHTML = `<span>(${ref})</span>`;
+    aside.innerHTML = `<span><b>${name}</b> (${ref})</span>`;
 
     if (desc) {
         aside.innerHTML += `<small>${desc.innerHTML}</small>`;
@@ -40,11 +41,6 @@ document.querySelectorAll('eq, h2:not([noNumber])').forEach(e => {
     e.insertAdjacentElement('beforebegin', aside);
 
     if (id === '') return; // only link references if the equation has an id
-    aside.addEventListener('click', () => {
-        window.location.hash = `#eq-${ref}`;
-    });
-
-    // Add text to link references
     document.querySelectorAll('a#' + id).forEach(a => {
         a.innerText = `Equation ${chapter}.${count}`;
     });

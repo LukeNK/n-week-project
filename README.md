@@ -20,8 +20,11 @@ The first way is used when you want to examples that you won't need to reference
 
 The second way is used when you want will need to refer to it later, or when it is something worth remembering.
 ```html
-<eq id="eq-m-define">
+<eq id="eq-m-define" name="A math equation">
     x = 1
+    <aside>
+        $x$ the result of the equation
+    </aside>
 </eq>
 ```
 
@@ -35,12 +38,9 @@ There is a difference when adding newlines in the display math environment. If y
 
 Compared to the "strong" math display, when you only need to use two backward slashes:
 ```html
-<eq>
+<eq name="A math equation">
     x &= 1 + 1 \\
     &= 2
-    <aside>
-        $x$ the result of the equation
-    </aside>
 </eq>
 ```
 
