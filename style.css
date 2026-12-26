@@ -13,6 +13,8 @@ html {
     --color-orange: #F28522;
     --color-black: #1F1F1F;
     --color-grey: #A0B1BA;
+
+    --empty-margin: 15rem
 }
 
 body {
@@ -74,6 +76,7 @@ nav {
 main {
     margin: auto;
     max-width: 800px;
+    padding-right: var(--empty-margin);
     font-size: large;
     counter-reset: part chapter section subsection;
 }
@@ -189,10 +192,11 @@ note {
 }
 aside {
     float: right;
-    width: 30%;
+    width: calc(var(--empty-margin) - 1rem);
     border-left: 0.25rem solid black;
     padding-left: 0.5rem;
     margin-left: 1rem;
+    margin-right: calc(-1 * var(--empty-margin));
     font-size: 1rem;
     cursor: pointer;
 }
@@ -285,5 +289,6 @@ eq > span {
     }
     main {
         max-width: none;
+        font-size: medium;
     }
 }
