@@ -15,12 +15,12 @@ Assume we have a graph $f(x)$ and an unknown function $A(x)$ that represents the
 If we have $f(x)=c$, the graph of our constructed function will look like <a href="#fig-a13"></a>. If we were to find the area between $0$ and $a$, we could simply calculate $A(a)$ to get the result.
 <div class="figure">
     <figure>
-        <figcaption>A representation of a constant function's integral</figcaption>
         <img src="{{ site.url }}/figures/a/13.png" alt="A representation of a constant function's integral">
+        <figcaption>A representation of a constant function's integral</figcaption>
     </figure>
     <figure>
-        <figcaption>A representation of a linear function's integral</figcaption>
         <img src="{{ site.url }}/figures/a/14.png" alt="A representation of a linear function's integral">
+        <figcaption>A representation of a linear function's integral</figcaption>
     </figure>
 </div>
 
@@ -180,48 +180,13 @@ This is a quick trick to calculate the integral function that was set up accordi
 
 It is best to show the procedure as an example. Let's say we have the following integral:
 \\[ \int x^3\sin x \;dx \\]
-We identify $u=x^3$ and $v=\sin x$. Next, we set up the <a href="#tab-a3"></a>. For every row on the $u$ column, we take a derivative of the previous row; similarly, we take the antiderivative for every $v$ row. For the sign, you can either denote it on the arrow, make a separate column for it, or negate the results in the $u$ column; the last row of the sign column was left empty as a reminder that you will not take the last derivative into the final result.
-<table id="tab-a3">
-    <caption>Example of the tabular method's table</caption>
-    <tr>
-        <th>Sign</th>
-        <th>$ u $</th>
-        <th>$ v $</th>
-    </tr>
-    <tr>
-        <td>+</td>
-        <td>$ x^3 $</td>
-        <td>$ \sin x $</td>
-    </tr>
-    <tr>
-        <td>-</td>
-        <td>$ 3x^2 $</td>
-        <td>$ -\cos x $</td>
-    </tr>
-    <tr>
-        <td>+</td>
-        <td>$ 6x $</td>
-        <td>$ -\sin x $</td>
-    </tr>
-    <tr>
-        <td>-</td>
-        <td>$ 6 $</td>
-        <td>$ \cos x $</td>
-    </tr>
-    <tr>
-        <td></td>
-        <td>$ 0 $</td>
-        <td>$ \sin x $</td>
-    </tr>
-</table>
-
 <aside>
     <figure>
-        <figcaption>Integration by part using the tabular method</figcaption>
         <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
+        <figcaption>Integration by part using the tabular method</figcaption>
     </figure>
 </aside>
-Take a look at <a href="#fig-a16"></a> and now look at what one should get as a result. It is easier to remember the method visually than a wordy description.
+We identify $u=x^3$ and $v=\sin x$. Next, we set up the <a href="#fig-a16"></a>. For every row on the $u$ column, we take a derivative of the previous row; similarly, we take the antiderivative for every $v$ row. For the sign, you can either denote it on the arrow, make a separate column for it, or negate the results in the $u$ column; the last row of the sign column was left empty as a reminder that you will not take the last derivative into the final result. Now look at what one should get as a result:
 \\[\begin{aligned}
     \int x^3\sin x \;dx =
     &+ x^3 (-\cos x) \\\\\
