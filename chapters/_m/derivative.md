@@ -23,8 +23,8 @@ However, what we originally asked is the slope of a graph at one single point, t
         {\Delta x}
 </eq>
 <figure>
-    <img src="{{ site.url }}/figures/a/10.png" style="max-height: 15rem;" alt="Two points approaching each other">
     <figcaption>Two points approaching each other</figcaption>
+    <img src="{{ site.url }}/figures/a/10.png" style="max-height: 15rem;" alt="Two points approaching each other">
 </figure>
 
 Other notations to highlight the fact that the derivative is simply the rate of change of a function at a point is:
@@ -107,8 +107,8 @@ When all rules fail, you can always use the original derivative definition in eq
 <!-- Maybe someday change f(x) to y and df to dy. I won't change it right now because that means redrawing figure m11. -->
 Assume we have two functions: $g(x)$ and $h(x)$, and $f(x)=h\cdot g$. Because it is the multiplication between two functions, you can think of $f(x)$ as the area of a rectangle with $h(x)$ and $g(x)$ as two sides, similar to <a href="#fig-a11"></a>.
 <figure>
-    <img src="{{ site.url }}/figures/a/11.png" style="max-height: 15rem;" alt="Representation of a product between two functions">
     <figcaption>Representation of a product between two functions</figcaption>
+    <img src="{{ site.url }}/figures/a/11.png" style="max-height: 15rem;" alt="Representation of a product between two functions">
 </figure>
 
 To calculate the rate of change at that point, we need another point $dx$ away from $x$ and $dx\to0$. Furthermore, we need to consider how our two functions "react" to $dx$. We deduct from the formula of derivative:
@@ -137,8 +137,8 @@ An anonymous professor once said: "Using the chain rule is like peeling an onion
 
 Assume we have $g(h(x))$. We can imagine these two functions like a production line: we put in the raw number $x$, and then the function $h$ will "process" the input before passing it to $g$, after which the output will then be given. This production chain can be visualized in <a href="#fig-a12"></a>. Note that now we denote a tiny change in our input as $dx$, a tiny change in our output as $dy$, and our ultimate goal is to find the ratio $dy/dx$.
 <figure>
-    <img src="{{ site.url }}/figures/a/12.png" alt="Chain rule visualization">
     <figcaption>Chain rule visualization</figcaption>
+    <img src="{{ site.url }}/figures/a/12.png" alt="Chain rule visualization">
 </figure>
 
 As we increase our input by a $dx$ amount, it will increase the _output_ of the function $h$ by a $dh$ amount. Similar to the product rule, we manipulate our derivative ratio $dh/dx$ to calculate that change in the output:

@@ -17,12 +17,12 @@ You may wonder: why I said that the limit is _both_ the upper and the lower boun
 Another interesting thing is that the limit is essentially what the value of the function _is supposed_ to be. In our case, we evaluate that limit by simply plugging $g(2)=4$. This is the property we got from the definition of limit itself: it is the "restriction" of the y-axis (the output) as the x-axis (the input) gets closer to a value (<a href="#fig-a2"></a>). If x "squeeze" then it will result in $g(x)$ being squeezed to a value. This is why when solving limits, it is about arranging your function to the point where you can plug in the $x$ value to answer your limit.
 <div class="figure">
     <figure>
-        <img src="{{ site.url }}/figures/a/2.png" alt="Representation of lim(x→2)g(x)=4">
         <figcaption>Representation of $ \lim_{x\to2}g(x)=4 $</figcaption>
+        <img src="{{ site.url }}/figures/a/2.png" alt="Representation of lim(x→2)g(x)=4">
     </figure>
     <figure>
-        <img src="{{ site.url }}/figures/a/3.png" alt="A discontinuous function">
         <figcaption>A discontinuous function</figcaption>
+        <img src="{{ site.url }}/figures/a/3.png" alt="A discontinuous function">
     </figure>
 </div>
 
@@ -53,12 +53,12 @@ This leads us to the definition of **continuity**: if the limit of $f(x)$ at $a$
 ### Unbound limit
 <div class="figure">
     <figure>
-        <img src="{{ site.url }}/figures/a/1.png" alt="The graph of the function f(x)=1/x^2">
         <figcaption>The graph of the function $ f(x)=\frac{1}{x^2} $</figcaption>
+        <img src="{{ site.url }}/figures/a/1.png" alt="The graph of the function f(x)=1/x^2">
     </figure>
     <figure>
-        <img src="{{ site.url }}/figures/a/4.png" alt="The graph of function f(x)=1/x">
         <figcaption>The graph of function $ f(x)=\frac{1}{x} $</figcaption>
+        <img src="{{ site.url }}/figures/a/4.png" alt="The graph of function f(x)=1/x">
     </figure>
 </div>
 
@@ -117,8 +117,8 @@ These theorems can be deducted from the concept that limit is essentially substi
 
 From these theorems, you can see that **finding a finite limit** is simply doing algebra manipulation of the function until you reach a point where you can substitute $x$ into your equation. The typical procedure to solve a finite limit can be found in <a href="#fig-a5"></a>.
 <figure>
-    <img src="{{ site.url }}/figures/a/5.png" alt="Procedure to calculate limit, courtesy of Khan Academy.">
     <figcaption>Procedure to calculate limit, courtesy of Khan Academy.</figcaption>
+    <img src="{{ site.url }}/figures/a/5.png" alt="Procedure to calculate limit, courtesy of Khan Academy.">
 </figure>
 
 <h4>Vertical asymptote</h4>
@@ -204,8 +204,8 @@ As it is impossible to cover all of the identities, this section will list ident
 
 Here are **Pythagorean identities**, which help when reviewing with a unit circle that displays trigonometric functions like <a href="#fig-a8"></a>:
 <figure>
-    <img src="{{ site.url }}/figures/a/8.png" alt="A unit circle with trigonometric functions">
     <figcaption>A unit circle with trigonometric functions</figcaption>
+    <img src="{{ site.url }}/figures/a/8.png" alt="A unit circle with trigonometric functions">
 </figure>
 <eq>
     \sin^2\theta + \cos^2\theta = 1^2
@@ -282,8 +282,8 @@ Read: If we certainly know that, inside the range we are evaluating, $h(x)$ is a
 For example, we have the following function with the graph from <a href="#fig-a7"></a>:
 \\[ x^2 \sin\left( \frac{1}{x} \right) \\]
 <figure>
-    <img src="{{ site.url }}/figures/a/7.png" alt="The graph of x^2 sin(1/x) and ±x^2">
     <figcaption>The graph of $ x^2\sin{\frac{1}{x}} $ and $ \pm x^2 $</figcaption>
+    <img src="{{ site.url }}/figures/a/7.png" alt="The graph of x^2 sin(1/x) and ±x^2">
 </figure>
 
 Of course, we can observe from the graph that the function approaches $0$ as $x\to0$, but what if we don't have the graph? We know from the property of a sine graph that the coefficient at the front will determine the height of the graph. Therefore, we know that:

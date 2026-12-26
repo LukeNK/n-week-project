@@ -17,8 +17,8 @@ That means the Author could be as tall as 1.95 m or as short as 1.45 m. However,
 #### Reading uncertainty
 When you read a value of a mechanical scale, you will be off by a tiny amount because there are gaps between the divisions. Take <a href="#fig-m14"></a> for example.
 <figure>
-    <img src="{{ site.url }}/figures/m/14.png" style="max-height: 10rem;">
     <figcaption>Reading from a ruler</figcaption>
+    <img src="{{ site.url }}/figures/m/14.png" style="max-height: 10rem;">
 </figure>
 
 There is a gap between the two lines of smallest division (1 cm). Therefore, you will need to report that you have "guessed" the number between the gaps using uncertainty. That is why it is appropriate to state the **reading uncertainty** is:

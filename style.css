@@ -196,6 +196,7 @@ figure {
     justify-content: space-around;
     flex-wrap: wrap;
     break-inside: avoid;
+    margin: 1rem 0;
 }
 .figure {
     display: flex;
@@ -210,7 +211,6 @@ figure img {
 }
 figcaption {
     flex-basis: 100%;
-    text-align: center;
     margin-top: 1rem;
     font-style: italic;
 }

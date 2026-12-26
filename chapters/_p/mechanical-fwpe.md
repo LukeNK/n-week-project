@@ -141,6 +141,6 @@ We have a similar equation with elastic potential energy:
 </eq>
 
 <figure>
-    <img src="{{ site.url }}/figures/p/1.png">
     <figcaption>The reason why it is hard to wake up in the morning</figcaption>
+    <img src="{{ site.url }}/figures/p/1.png">
 </figure>

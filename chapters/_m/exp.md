@@ -59,8 +59,8 @@ We can define a basic exponential function as follow. Note this is different fro
 </eq>
 
 <figure>
-    <img style="max-height: 20rem;" src="{{ site.url }}/figures/m/11.png">
     <figcaption>The graph of $y=2^x$</figcaption>
+    <img style="max-height: 20rem;" src="{{ site.url }}/figures/m/11.png">
 </figure>
 
 I hope now you can see why people describe certain things as "exponential growth": as x increases, y also increases, but the further we go to the possible x direction, the faster y will grow. I hope you can also see that there is an asymptote $x=0$, which is true for all exponential functions: they will always be possitive and smiling. We should try to be like them, too!

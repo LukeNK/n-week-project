@@ -48,24 +48,24 @@ When you rub two objects with different material against each other, friction wi
 Another possible method to charge an object is through **conduction** where you touch two objects to transfer electrons between them. Obviously, this mostly happens between two conductors so that the electrons can actually move. The electrons will move in a way that ensures that they are equally spaced across the two objects because the electrons repulse against each other. Note that now, even when we take the objects apart, they still keep the electrons and making them become charged individually.
 <div class="figure">
     <figure>
-        <img src="{{ site.url }}/figures/p/2.png">
         <figcaption>Touching two objects to start conducting the electrons</figcaption>
+        <img src="{{ site.url }}/figures/p/2.png">
     </figure>
     <figure>
-        <img src="{{ site.url }}/figures/p/3.png">
         <figcaption>The electrons are equally distributed</figcaption>
+        <img src="{{ site.url }}/figures/p/3.png">
     </figure>
 </div>
 
 The third form of static electricity is **induction** which needs a bit more explaination. When one charged object come close to another object, an imbalance of electrons between the different sides of the objects. In this method, the electrons were rearranged inside the object itself in a way to the approaching surface have a negative charge (because opposite charges attract each other).
 <div class="figure">
     <figure>
-        <img src="{{ site.url }}/figures/p/4.png">
         <figcaption>Induction is when two objects come close but do not touch each other</figcaption>
+        <img src="{{ site.url }}/figures/p/4.png">
     </figure>
     <figure>
-        <img src="{{ site.url }}/figures/p/5.png">
         <figcaption>One object becomes polarized with two charged ends, even when the net electrons in it is still the same</figcaption>
+        <img src="{{ site.url }}/figures/p/5.png">
     </figure>
 </div>
 

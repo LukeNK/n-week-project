@@ -15,12 +15,12 @@ Assume we have a graph $f(x)$ and an unknown function $A(x)$ that represents the
 If we have $f(x)=c$, the graph of our constructed function will look like <a href="#fig-a13"></a>. If we were to find the area between $0$ and $a$, we could simply calculate $A(a)$ to get the result.
 <div class="figure">
     <figure>
-        <img src="{{ site.url }}/figures/a/13.png" alt="A representation of a constant function's integral">
         <figcaption>A representation of a constant function's integral</figcaption>
+        <img src="{{ site.url }}/figures/a/13.png" alt="A representation of a constant function's integral">
     </figure>
     <figure>
-        <img src="{{ site.url }}/figures/a/14.png" alt="A representation of a linear function's integral">
         <figcaption>A representation of a linear function's integral</figcaption>
+        <img src="{{ site.url }}/figures/a/14.png" alt="A representation of a linear function's integral">
     </figure>
 </div>
 
@@ -226,8 +226,8 @@ Take a look at <a href="#fig-a16"></a> and now look at what one should get as a 
 \end{aligned}\\]
 
 <figure>
-    <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
     <figcaption>Integration by part using the tabular method</figcaption>
+    <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
 </figure>
 
 You need the $u$ column to eventually reach $0$ to make this method work. In case your table gets too long, maybe consider using the original integration by parts formula (<a href="#eq-m5"></a>). Furthermore, do not worry about accidentally going past the stop point, as the $0$ in the $u$ column should remind you that $a\times0=0$.
@@ -324,6 +324,6 @@ And if we put **a natural log** on the table after appearing in so many equation
 
 
 <figure>
-    <img src="{{ site.url }}/figures/a/18.png" alt="Solving integrals flowchart, courtesy of a deleted Reddit user on r/math">
     <figcaption>Solving integrals flowchart, courtesy of a deleted Reddit user on r/math</figcaption>
+    <img src="{{ site.url }}/figures/a/18.png" alt="Solving integrals flowchart, courtesy of a deleted Reddit user on r/math">
 </figure>
