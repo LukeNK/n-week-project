@@ -70,9 +70,9 @@ The third form of static electricity is **induction** which needs a bit more exp
 </div>
 
 The guiding principle to all of the observations above is called the **Law of conservation of electric charge**:
-<quote>
+<blockquote>
     No net electric charge can be created or destroyed.
-</quote>
+</blockquote>
 
 ### Electric potential
 Let's start with potential energy: we all notice that $E$ depends on your position relative to the charge. So that means that you have energy depends on your position, which is the definition of potential energy! For the introduction level, we will assume that the electrical field is constant, in which case the **electrical potential energy** between two points is:

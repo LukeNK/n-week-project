@@ -285,6 +285,13 @@ aside span {
     }
 }
 
+/* Quote */
+blockquote {
+    border-left: 0.25rem solid var(--color-green);
+    padding-left: 0.5rem;
+    margin-right: 0;
+}
+
 @keyframes loading {
     from {
         opacity: 0.1;

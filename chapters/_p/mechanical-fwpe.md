@@ -13,9 +13,9 @@ Force can be described as a push or pull on an object, usually denoted with $\ve
 
 Thanks to Sir Issac Newton, we have three Newton laws of motion that describe the way forces are described in physics:
 <h4>Newton's first law</h4>
-<quote>
+<blockquote>
     An object at rest remains at rest, or if in motion, remains in motion at a constant velocity unless acted on by a net external force
-</quote>
+</blockquote>
 
 In short, if the $ \vec{F}_{net} = 0 $ then the object will continue to do what it is doing. This law resulted in the existence of **momentum**: you don't need to do anything to keep an object moving in a no-friction environment — it is the *change* in motion that requires a force to alter the object's movement.
 
