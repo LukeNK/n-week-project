@@ -197,23 +197,16 @@ aside + aside {
     /* for two consecutive <aside> */
     margin-top: 0.5rem;
 }
-aside span {
-    display: block;
-    font-size: medium;
-    text-align: right;
-}
-aside figcaption b {
-    color: var(--color-blue);
-}
-aside > b {
-    color: var(--color-green);
-}
 
 note {
     vertical-align: super;
     border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
     color: var(--color-green);
     font-size: 0.75em;
+}
+aside > b {
+    /* Specifically for notes */
+    color: var(--color-green);
 }
 
 /* figure */
@@ -240,6 +233,11 @@ figcaption {
     flex-basis: 100%;
     margin-top: 1rem;
     font-style: italic;
+
+    b {
+        font-style: normal;
+        color: var(--color-blue);
+    }
 }
 
 /* tables */
@@ -255,6 +253,7 @@ table {
         text-align: left;
 
         b {
+            font-style: normal;
             color: var(--color-blue);
         }
     }
@@ -275,6 +274,11 @@ eq {
     position: relative;
     display: block;
     /* border: 1px solid black; */
+}
+aside span {
+    display: block;
+    text-align: right;
+    font-size: medium;
 }
 
 @keyframes loading {
