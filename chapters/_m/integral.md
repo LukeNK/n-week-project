@@ -322,8 +322,7 @@ And if we put **a natural log** on the table after appearing in so many equation
 - The tabular method explanation video: <a href="https://www.youtube.com/watch?v=Yyic5aaXGaw">https://www.youtube.com/watch?v=Yyic5aaXGaw</a>
 - A strongly worded flowchart to solve integrals can be found in <a href="#fig-a18"></a>
 
-
-<figure>
+<figure class="full-width">
     <figcaption>Solving integrals flowchart, courtesy of a deleted Reddit user on r/math</figcaption>
     <img src="{{ site.url }}/figures/a/18.png" alt="Solving integrals flowchart, courtesy of a deleted Reddit user on r/math">
 </figure>

@@ -136,10 +136,12 @@ Because $dx\to0$, we can eliminate that term:
 An anonymous professor once said: "Using the chain rule is like peeling an onion: you have to deal with each layer at a time, and if it is too big you will start crying."
 
 Assume we have $g(h(x))$. We can imagine these two functions like a production line: we put in the raw number $x$, and then the function $h$ will "process" the input before passing it to $g$, after which the output will then be given. This production chain can be visualized in <a href="#fig-a12"></a>. Note that now we denote a tiny change in our input as $dx$, a tiny change in our output as $dy$, and our ultimate goal is to find the ratio $dy/dx$.
-<figure>
-    <figcaption>Chain rule visualization</figcaption>
-    <img src="{{ site.url }}/figures/a/12.png" alt="Chain rule visualization">
-</figure>
+<aside>
+    <figure>
+        <figcaption>Chain rule visualization</figcaption>
+        <img src="{{ site.url }}/figures/a/12.png" alt="Chain rule visualization">
+    </figure>
+</aside>
 
 As we increase our input by a $dx$ amount, it will increase the _output_ of the function $h$ by a $dh$ amount. Similar to the product rule, we manipulate our derivative ratio $dh/dx$ to calculate that change in the output:
 \\[ dh = h'(x) \;dx \\]

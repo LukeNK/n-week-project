@@ -140,7 +140,7 @@ We have a similar equation with elastic potential energy:
     = \text{constant}
 </eq>
 
-<figure>
+<figure class="full-width">
     <figcaption>The reason why it is hard to wake up in the morning</figcaption>
     <img src="{{ site.url }}/figures/p/1.png">
 </figure>

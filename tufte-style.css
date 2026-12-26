@@ -1,4 +1,7 @@
-/* This file implements Tufte-style layout */
+/*
+    This file implements Tufte-style layout
+    This file specifically controls the layout, not the styling
+*/
 
 /* Aside elements */
 aside {
@@ -12,6 +15,15 @@ aside + aside {
     /* for two consecutive <aside> */
     clear: right;
     margin-top: 0.5rem;
+}
+
+aside > * {
+    margin: 0;
+    padding: 0;
+}
+
+aside figcaption {
+    margin: 0;
 }
 
 /* Full-width elements */
