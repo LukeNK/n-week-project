@@ -4,6 +4,17 @@
     box-sizing: border-box;
 }
 
+html {
+    --color-red: #ff1f5b;
+    --color-green: #00CD6C;
+    --color-blue: #009ADE;
+    --color-purple: #AF5ABA;
+    --color-yellow: #FFC61E;
+    --color-orange: #F28522;
+    --color-black: #1F1F1F;
+    --color-grey: #A0B1BA;
+}
+
 body {
     font-family: "Inter", Helvetica, Arial, sans-serif;
     -webkit-print-color-adjust: exact !important;
