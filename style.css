@@ -279,6 +279,10 @@ aside span {
     display: block;
     text-align: right;
     font-size: medium;
+
+    b {
+        color: var(--color-blue);
+    }
 }
 
 @keyframes loading {

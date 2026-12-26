@@ -16,7 +16,7 @@ Today is a beautiful day to find the slope of a graph at a point. We remember th
 </eq>
 
 However, what we originally asked is the slope of a graph at one single point, therefore we need to move the two points as close as possible to each other (_the definition of limit_) until they are essentially one point similar to <a href="#fig-a10"></a>. Consider the fact that the y-axis essentially is the output of the function $f(x)$, making $\Delta y=f(x+\Delta x)-f(x)$, we can use limit to describe the fact that the difference $\Delta x$ is getting smaller and smaller ($\Delta x\to0$):
-<eq id="eq-m3">
+<eq id="eq-m3" name="Definition of derivative">
     f'(x)
     = \lim_{\Delta x\to 0} \frac
         {f(x+\Delta x)-f(x)}
