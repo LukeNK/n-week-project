@@ -77,7 +77,6 @@ main {
     margin: auto;
     max-width: 800px;
     padding-right: var(--empty-margin);
-    font-size: large;
     counter-reset: part chapter section subsection;
 }
 
@@ -197,7 +196,6 @@ aside {
     padding-left: 0.5rem;
     margin-left: 1rem;
     margin-right: calc(-1 * var(--empty-margin));
-    font-size: 1rem;
     cursor: pointer;
 }
 aside + aside {
@@ -289,6 +287,5 @@ eq > span {
     }
     main {
         max-width: none;
-        font-size: medium;
     }
 }
