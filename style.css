@@ -189,7 +189,6 @@ aside {
     padding-left: 0.5rem;
     margin-left: 1rem;
     cursor: pointer;
-
 }
 
 note {
@@ -211,6 +210,7 @@ figure {
     justify-content: space-around;
 }
 .figure figure {
+    margin: 1rem 0.5rem;
     width: 50%;
 }
 figure img {
@@ -253,7 +253,7 @@ eq {
 }
 eq > span {
     position: absolute; /* Position the span relative to the eq container */
-    right: 0; /* Align to the right */
+    right: calc(-1 * var(--empty-margin)); /* Align to the right */
     top: 50%; /* Move to the vertical center */
     transform: translateY(-50%); /* Adjust to center the text vertically */
 }
