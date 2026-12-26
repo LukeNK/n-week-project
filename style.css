@@ -211,9 +211,6 @@ aside > b {
 
 /* figure */
 figure {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
     break-inside: avoid;
     margin: 1rem 0;
 }
@@ -226,8 +223,10 @@ figure {
     width: 50%;
 }
 figure img {
+    display:block;
     max-height: 50vh;
     max-width: 100%;
+    margin:auto;
 }
 figcaption {
     flex-basis: 100%;
