@@ -6,15 +6,16 @@ prerequisites:
 ---
 
 ### Area under the curve
+<aside>
+    <figure>
+        <!-- In this figure, draw axis, then draw one pencil line from the x-axis to f(x). Have a scale to the right to tell the reader that the length of the line is f(x) and the integral -->
+        <figcaption>Shading the area under the curve using lines</figcaption>
+        <img src="{{ site.url }}/figures/m/12.png" style="max-height: 15rem">
+    </figure>
+</aside>
 Imagine you have to shade the area under a curve. It is possible for you to shade the entire area by simply use a pencil and only make lines parallel to the y-axis. You will have to make a lot of lines but because each lines still have a width larger than 0, you will eventually shade the entire area. That is the foundation of the area under the curve, it is just that a line is the value of $y=f(x)$ and the integral is simply adding all of the value of $f(x)$ inside the interval.
 
 So that is the meaning of the phrase "the accumulation of the value of a function": it is simply adding many thin lines together until you can shade the entire area.
-
-<figure>
-    <!-- In this figure, draw axis, then draw one pencil line from the x-axis to f(x). Have a scale to the right to tell the reader that the length of the line is f(x) and the integral -->
-    <figcaption>Shading the area under the curve using lines</figcaption>
-    <img src="{{ site.url }}/figures/m/12.png" style="max-height: 15rem">
-</figure>
 
 ### Volume with integral
 This idea can be extended to a higher level: if you have a 3D shape and a function $A(x)$ that can give you the area of the cross section, you can find the volume by using integration. After all, the cross sections are simply tiny slices of the actual volume, just like how the lines are tiny slices of the area. As for the integral limits $a$ and $b$, they should be selected to reflect the length of the cylinder along the x-axis. Of course, you are not tied to the x-axis: $x=y^2$ is definitely a valid function and it is much easier for you to find the integration along the y-axis.

@@ -105,11 +105,13 @@ When all rules fail, you can always use the original derivative definition in eq
 
 <h4>Visualizing the product rule</h4>
 <!-- Maybe someday change f(x) to y and df to dy. I won't change it right now because that means redrawing figure m11. -->
+<aside>
+    <figure>
+        <figcaption>Representation of a product between two functions</figcaption>
+        <img src="{{ site.url }}/figures/a/11.png" style="max-height: 15rem;" alt="Representation of a product between two functions">
+    </figure>
+</aside>
 Assume we have two functions: $g(x)$ and $h(x)$, and $f(x)=h\cdot g$. Because it is the multiplication between two functions, you can think of $f(x)$ as the area of a rectangle with $h(x)$ and $g(x)$ as two sides, similar to <a href="#fig-a11"></a>.
-<figure>
-    <figcaption>Representation of a product between two functions</figcaption>
-    <img src="{{ site.url }}/figures/a/11.png" style="max-height: 15rem;" alt="Representation of a product between two functions">
-</figure>
 
 To calculate the rate of change at that point, we need another point $dx$ away from $x$ and $dx\to0$. Furthermore, we need to consider how our two functions "react" to $dx$. We deduct from the formula of derivative:
 \\[
