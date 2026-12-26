@@ -4,11 +4,8 @@
 aside {
     float: right;
     width: calc(var(--empty-margin) - 1rem);
-    border-left: 0.25rem solid black;
-    padding-left: 0.5rem;
-    margin-left: 1rem;
+    /* border-left: 0.25rem solid black; */
     margin-right: calc(-1 * var(--empty-margin));
-    cursor: pointer;
 }
 
 aside + aside {
@@ -18,7 +15,7 @@ aside + aside {
 }
 
 /* Full-width elements */
-h1, h2, data,
+h1, h2, data, .figure,
 .full-width {
     clear: right;
     margin-right: calc(-1 * var(--empty-margin));

@@ -184,6 +184,14 @@ a {
     word-break: break-word;
 }
 
+aside {
+    /* border-left: 0.25rem solid black; */
+    padding-left: 0.5rem;
+    margin-left: 1rem;
+    cursor: pointer;
+
+}
+
 note {
     vertical-align: super;
     border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
