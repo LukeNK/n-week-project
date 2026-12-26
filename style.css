@@ -144,13 +144,6 @@ h4::before {
 
 }
 
-mjx-assistive-mml {
-    /* https://github.com/mathjax/MathJax/issues/3348 */
-    text-indent: 0 ! important;
-    bottom: 0;
-    right: 0;
-}
-
 /* Content styling */
 data {
     display: flex;
