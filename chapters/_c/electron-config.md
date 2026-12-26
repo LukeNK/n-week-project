@@ -74,11 +74,14 @@ Another thing you need to keep in mind is the **Aufbau principle** ("Aufbau" in 
 <blockquote>
     When filling orbitals, the lowest energy orbitals available are always filled first.
 </blockquote>
+
+<aside>
+    <figure>
+        <figcaption>Energy diagram for each subshell, courtesy of BYJUS</figcaption>
+        <img src="{{ site.url }}/figures/c/3.png" alt="Energy diagram for each subshell">
+    </figure>
+</aside>
 This principle is here to warn you of the fact that the subshell's energy level is not in order. Yes, the order _inside a shell_ follows the basic order based on $l$; however, an example would be the subshell 4s has a lower energy level compared to the 3d subshell. This is a reminder that $n$ is simply to show you the _relative size_ of the orbit (compared to a similarly shaped orbit) while $l$ is the shape — this is why the terminology "shell" is confusing in this case, as we tend to think they are orderly stacked but in fact, they are not (<a href="#fig-c3"></a>). Luckily, there is a trick to remember the energy level, presented in <a href="#fig-c4"></a>; the Aufbau principle starts to kick as we reach scandium, the first transition metal in the periodic table.
-<figure>
-    <figcaption>Energy diagram for each subshell, courtesy of BYJUS</figcaption>
-    <img src="{{ site.url }}/figures/c/3.png" alt="Energy diagram for each subshell">
-</figure>
 <figure>
     <figcaption>Aufbau principle's trick diagram, courtesy of BYJUS</figcaption>
     <img src="{{ site.url }}/figures/c/4.png" style="height: 70vh;" alt="Aufbau principle's trick diagram">
