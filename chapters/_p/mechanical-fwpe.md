@@ -25,8 +25,11 @@ The algebraic version of Newton's second law is:
     \vec{F}_{net}=m\vec{a}
     \iff
     \vec{a}=\frac{\vec{F}_{net}}{m}
+    <aside>
+        $m$ mass<br>
+        $\vec{a}$ acceleration vector
+    </aside>
 </eq>
-With $m$ being the mass and $\vec{a}$ being the acceleration vector.
 
 A real-life intuition for this is you need to push a heavy car a lot stronger for it to move (accelerate) compared to pushing a shopping cart.
 
@@ -44,8 +47,14 @@ Work is simply what the force accomplishes. Try to ask yourselves "How much work
     W = \vec{F} \cdot \vec{s}
     \iff
     W = Fs\cos{\theta}
+    <aside>
+        $F$ constant force
+        <br>$s$ displacement
+        <br>$\theta$ angle between $\vec{F}$ and $\vec{s}$
+    </aside>
 </eq>
-$F$ is a constant force, $s$ is the displacement, and the angle $\theta$ is the difference between the two vectors $\vec{F}$ and $\vec{s}$. $W$ is a scalar quantity with the unit joule (J). Work is simply the dot product between two vectors.
+
+ $W$ is a scalar quantity with the unit joule (J). Work is simply the dot product between two vectors.
 
 From the formula, the angle $\theta$ determines the "efficiency" of a force. If the force applies directly to the direction of the movement, you can see that the work will be the largest ($\cos0=1$) and the opposite with a force being applied perpendicular to the direction of movement.
 
@@ -64,16 +73,21 @@ As an advanced expansion, you can see that work is the area under the **force ve
 Power is the rate at which you are doing work. It is the amount of energy transferred per unit time. Power shows the efficiency of a work.
 <eq>
     P = \frac{W}{t}
+    <aside>
+        $t$ time elapsed
+    </aside>
 </eq>
-$t$ is the time and $P$'s base unit is joule per second, making 1 J/s the definition of a watt (W). Similar to work, power is a scalar quantity.
+$P$'s base unit is joule per second, making 1 J/s the definition of a watt (W). Similar to work, power is a scalar quantity.
 
 As a simple example, burning one kilogram of coal releases more energy than detonating a kilogram of TNT, but because the TNT reaction releases energy more quickly, it delivers more power than coal. You can say that TNT is much more _powerful_ than coal.
 
 Because of the existence of the $t$ variable here, we can have work formula based on velocity:
 <eq>
     P = F \times v
+    <aside>
+        $v$ velocity
+    </aside>
 </eq>
-With $v$ is the velocity.
 
 From the power basic formula, people also have watt-hour as another unit of work:
 <eq>
@@ -99,15 +113,22 @@ A good way to distinguish between work and energy is by simply imagining a car s
 
 <h4>Gravitational potential energy</h4>
 **Gravity** is the attraction of two objects with mass together. At a certain distance, a very large object (like the Earth) will have a noticeable **gravitational acceleration** $\vec{g}$. When an object is put inside the gravitational field of the Earth (or other object appropriate for our calculation), the potential energy of the former relative to the latter is:
-<eq> E_g = mgh </eq>
-With $h$ is the height. If we are calculating the height relative to the ground, then the result potential energy is also relative to the ground. The ground was chosen to be the **reference point**. On Earth, $\vec{g}\approx9.8\text{m/s}^2$.
+<eq>
+    E_g = mgh
+    <aside>
+        $h$ height
+    </aside>
+</eq>
+If we are calculating the height relative to the ground, then the result potential energy is also relative to the ground. The ground was chosen to be the **reference point**. On Earth, $\vec{g}\approx9.8\text{m/s}^2$.
 
 <h4>Elastic potential energy</h4>
 Created by the state of the object, **elastic energy** is the potential energy created from a spring being pushed or pulled. Any spring will have a **spring constant** $k$ and the constant tells us the stiffness of the material:
 <eq>
     E_e = \frac{1}{2}kx^2
+    <aside>
+        $x$ length that the material was stretched or compressed.
+    </aside>
 </eq>
-$x$ is the length that the material was stretched or compressed.
 
 This equation also tells you that the stiffness of a material matters less compared to how far you can stretch that material. The author is writing this out of spite because he once had an assignment about making a crossbow; he decided to make the string harder, resulting in less energy being created and the bow being a lot weaker. Knowing this could've saved him a two-week spring break contemplating on life, questioning his career choice, and doubting his make-shift ability. It was about a year since, but he still remembers the moment the physics teacher wrote this equation on the board and told the author that the topic was supposed to be learned much later. Lesson: physics and all sciences are interconnected.
 
@@ -117,8 +138,10 @@ The heat that you feel with touching objects is because the molecules within the
 A quantity to connect between energy and temperature is **specific heat capacity**, the standard unit is $\frac{J}{kg.K}$. It is the amount of the energy needed to heat a kg of mass to 1 degree of Kelvin. This is a property specific to each material, because just like the kinetic energy $mv^2/2$, the mass of each molecules matters. Combining all of the things above, we have the formula for **thermal energy**:
 <eq>
     E_h = m \cdot c \cdot \Delta T
+    <aside>
+        $\Delta T$ change in temparature.
+    </aside>
 </eq>
-with $\Delta T$ is the change in temparature.
 
 <h4>Mechanical energy</h4>
 The sum of kinetic energy and potential energy is mechanical energy and it must remain constant without external interaction. In a projectile motion, the energy will convert between the gravitational potential energy and the kinetic energy:
