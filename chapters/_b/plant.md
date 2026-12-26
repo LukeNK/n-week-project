@@ -34,7 +34,7 @@ Structually, plants also become more rigid after coming to land. It is quite eas
 
 ### Major plant groups
 Again, not all of the features above are developed at the same time. Each row of the following table will have the traits of the spiecies above it, with its own unique trait being listed:
-<table>
+<table class="full-width">
     <caption>The major plant groups</caption>
     <tr>
         <th>Group</th>
@@ -69,7 +69,7 @@ Again, not all of the features above are developed at the same time. Each row of
 </table>
 
 Angiosperms can be further splitted into two groups:
-<table>
+<table class="full-width">
     <caption>Monocot and eudicot</caption>
     <tr>
         <th>Characteristics</th>
