@@ -215,6 +215,12 @@ We identify $u=x^3$ and $v=\sin x$. Next, we set up the <a href="#tab-a3"></a>. 
     </tr>
 </table>
 
+<aside>
+    <figure>
+        <figcaption>Integration by part using the tabular method</figcaption>
+        <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
+    </figure>
+</aside>
 Take a look at <a href="#fig-a16"></a> and now look at what one should get as a result. It is easier to remember the method visually than a wordy description.
 \\[\begin{aligned}
     \int x^3\sin x \;dx =
@@ -224,11 +230,6 @@ Take a look at <a href="#fig-a16"></a> and now look at what one should get as a 
     &- 6 (\sin x) \\\\\
     =& -x^3\cos x + 3x^2\sin x + 6x\cos x - 6\sin x
 \end{aligned}\\]
-
-<figure>
-    <figcaption>Integration by part using the tabular method</figcaption>
-    <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
-</figure>
 
 You need the $u$ column to eventually reach $0$ to make this method work. In case your table gets too long, maybe consider using the original integration by parts formula (<a href="#eq-m5"></a>). Furthermore, do not worry about accidentally going past the stop point, as the $0$ in the $u$ column should remind you that $a\times0=0$.
 
