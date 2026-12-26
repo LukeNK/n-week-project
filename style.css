@@ -189,20 +189,6 @@ note {
     border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
     font-size: 0.75em;
 }
-aside {
-    float: right;
-    width: calc(var(--empty-margin) - 1rem);
-    border-left: 0.25rem solid black;
-    padding-left: 0.5rem;
-    margin-left: 1rem;
-    margin-right: calc(-1 * var(--empty-margin));
-    cursor: pointer;
-}
-aside + aside {
-    /* for two consecutive <aside> */
-    clear: right;
-    margin-top: 0.5rem;
-}
 
 /* figure */
 figure {
