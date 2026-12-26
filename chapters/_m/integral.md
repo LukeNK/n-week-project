@@ -14,8 +14,8 @@ Assume we have a graph $f(x)$ and an unknown function $A(x)$ that represents the
 <h4>The main function is zero-degree (constant)</h4>
 <aside>
     <figure>
-        <img src="{{ site.url }}/figures/a/13.png" alt="A representation of a constant function's integral">
         <figcaption>A representation of a constant function's integral</figcaption>
+        <img src="{{ site.url }}/figures/a/13.png" alt="A representation of a constant function's integral">
     </figure>
 </aside>
 If we have $f(x)=c$, the graph of our constructed function will look like <a href="#fig-a13"></a>. If we were to find the area between $0$ and $a$, we could simply calculate $A(a)$ to get the result.
@@ -45,8 +45,8 @@ Hang on... that essentially stated that the slope of $A(x)$ is the value of $f(x
 <h4>The main function is first-degree (linear)</h4>
 <aside>
     <figure>
-        <img src="{{ site.url }}/figures/a/14.png" alt="A representation of a linear function's integral">
         <figcaption>A representation of a linear function's integral</figcaption>
+        <img src="{{ site.url }}/figures/a/14.png" alt="A representation of a linear function's integral">
     </figure>
 </aside>
 Alright, we have seen the connection between $A(x)$ and $f(x)$, but where are the $\int$ sign and the final $dx$? Assume $f(x)$ is a linear equation with a graph similar to <a href="#fig-a14"></a>. Notice that now our area function will need to account for both the green rectangle and the pink triangle at the top of every rectangle.
