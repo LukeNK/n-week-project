@@ -248,20 +248,26 @@ table {
     width: 100%;
     border-collapse: collapse;
     font-size: inherit;
-}
-table caption {
-    margin-top: 1rem;
-    font-style: italic;
-    text-align: left;
-}
-th {
-    background-color: var(--color-blue);
-    color: white;
-}
-th, td {
-    border: 1px solid black;
-    padding: 0.5rem;
-    text-align: center;
+
+    caption {
+        margin-top: 1rem;
+        font-style: italic;
+        text-align: left;
+
+        b {
+            color: var(--color-blue);
+        }
+    }
+
+    th {
+        border: 1px solid var(--color-blue) !important;
+        color: var(--color-blue);
+    }
+    th, td {
+        border: 1px solid var(--color-green);
+        padding: 0.5rem;
+        text-align: center;
+    }
 }
 
 /* equation */
