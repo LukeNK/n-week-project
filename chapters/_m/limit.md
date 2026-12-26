@@ -190,7 +190,7 @@ After that, you need to check if the function $g(x)$ for $x$ approaches $a$ is l
     </tr>
 </table>
 
-<h4>Trigonometric identities</h4>
+<!-- <h4>Trigonometric identities</h4>
 As it is impossible to cover all of the identities, this section will list identities that are useful in AP Calculus exams. First, recall the definition of a few trigonometric functions:
 <eq>
     \tan\theta = \frac{\sin\theta}{\cos\theta}
@@ -238,7 +238,7 @@ The **half-angle identities** frequently being mentioned but more often used for
     \cos^2\theta = \frac{1}{2}(1+\cos2\theta)
 </eq>
 
-Finally, it is crucial to remember that the limit of most of the trigonometric functions as $\theta\to0$ is undefined. Can you see why?
+Finally, it is crucial to remember that the limit of most of the trigonometric functions as $\theta\to0$ is undefined. Can you see why? -->
 
 <h4>Composite function limits</h4>
 The standard theorem is:
