@@ -61,7 +61,7 @@ document.querySelectorAll('figure:not([comic]), h2:not([noNumber])').forEach(e =
         src = e.querySelector('img').getAttribute('src').split('/').slice(-2),
         caption = e.querySelector('figcaption');
     e.id = 'fig-' + src[0] + src[1].split('.')[0];
-    caption.innerHTML = `<b>${ref}</b>: ${caption.innerText}`;
+    caption.innerHTML = `<b>${ref}</b> ${caption.innerText}`;
 
     // Add text to links that is referencing figures
     document.querySelectorAll(`a[href="#${e.id}"]`).forEach(a => {
