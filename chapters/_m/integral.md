@@ -185,8 +185,8 @@ It is best to show the procedure as an example. Let's say we have the following 
 \\[ \int x^3\sin x \;dx \\]
 <aside>
     <figure>
-        <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
         <figcaption>Integration by part using the tabular method</figcaption>
+        <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
     </figure>
 </aside>
 We identify $u=x^3$ and $v=\sin x$. Next, we set up the <a href="#fig-a16"></a>. For every row on the $u$ column, we take a derivative of the previous row; similarly, we take the antiderivative for every $v$ row. For the sign, you can either denote it on the arrow, make a separate column for it, or negate the results in the $u$ column; the last row of the sign column was left empty as a reminder that you will not take the last derivative into the final result. Now look at what one should get as a result:
