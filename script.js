@@ -20,18 +20,25 @@ document.querySelectorAll('eq, h2:not([noNumber])').forEach(e => {
     if (e.tagName === 'H2') { chapter++; count = 0; return; }
     count++; checksum.equations++;
 
-    // Create equation number
+    // Create equation
     e.innerHTML = `
-        \\begin{equation*}\\begin{aligned} ${e.innerHTML} \\end{aligned}\\end{equation*}
-        <span>(${chapter}.${count})</span>`;
+        \\begin{equation*}\\begin{aligned} ${e.innerHTML} \\end{aligned}\\end{equation*}`;
 
     let id = e.id;
+
+    let ref = `${chapter}.${count}`,
+        aside = document.createElement('aside');
+
+    aside.id = `eq-${ref}`;
+    aside.innerHTML = `<span>(${ref})</span>`;
+
+    e.insertAdjacentElement('beforebegin', aside);
+
     if (id === '') return;
-    if (e.parentElement.tagName == 'P') {
-        // move ID so user can see the introduction paragraph of the eq
-        e.id = '';
-        e.parentElement.id = id;
-    }
+
+    aside.addEventListener('click', () => {
+        window.location.hash = `#eq-${ref}`;
+    });
 
     // Add text to link references
     document.querySelectorAll('a#' + id).forEach(a => {

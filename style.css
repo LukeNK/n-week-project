@@ -195,6 +195,11 @@ aside + aside {
     /* for two consecutive <aside> */
     margin-top: 0.5rem;
 }
+aside span {
+    display: block;
+    font-size: medium;
+    text-align: right;
+}
 
 note {
     vertical-align: super;
@@ -255,12 +260,6 @@ eq {
     position: relative;
     display: block;
     /* border: 1px solid black; */
-}
-eq > span {
-    position: absolute; /* Position the span relative to the eq container */
-    right: calc(-1 * var(--empty-margin)); /* Align to the right */
-    top: 50%; /* Move to the vertical center */
-    transform: translateY(-50%); /* Adjust to center the text vertically */
 }
 
 @keyframes loading {
