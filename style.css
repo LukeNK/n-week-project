@@ -255,6 +255,7 @@ th, td {
 eq {
     position: relative;
     display: block;
+    /* border: 1px solid black; */
 }
 eq > span {
     position: absolute; /* Position the span relative to the eq container */

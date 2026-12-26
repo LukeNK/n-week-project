@@ -1,0 +1,7 @@
+/* This file implements Tufte-style layout */
+
+h1, h2, h3, h4,
+.full-width {
+    clear: right;
+    margin-right: calc(-1 * var(--empty-margin));
+}
