@@ -38,6 +38,9 @@ Compared to the "strong" math display, when you only need to use two backward sl
 <eq>
     x &= 1 + 1 \\
     &= 2
+    <aside>
+        $x$ the result of the equation
+    </aside>
 </eq>
 ```
 

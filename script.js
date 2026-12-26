@@ -24,18 +24,22 @@ document.querySelectorAll('eq, h2:not([noNumber])').forEach(e => {
     e.innerHTML = `
         \\begin{equation*}\\begin{aligned} ${e.innerHTML} \\end{aligned}\\end{equation*}`;
 
-    let id = e.id;
-
-    let ref = `${chapter}.${count}`,
-        aside = document.createElement('aside');
+    let id = e.id,
+        ref = `${chapter}.${count}`,
+        aside = document.createElement('aside'),
+        desc = e.querySelector('aside');
 
     aside.id = `eq-${ref}`;
     aside.innerHTML = `<span>(${ref})</span>`;
 
+    if (desc) {
+        aside.innerHTML += `<small>${desc.innerHTML}</small>`;
+        desc.remove();
+    }
+
     e.insertAdjacentElement('beforebegin', aside);
 
-    if (id === '') return;
-
+    if (id === '') return; // only link references if the equation has an id
     aside.addEventListener('click', () => {
         window.location.hash = `#eq-${ref}`;
     });
