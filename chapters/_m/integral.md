@@ -12,17 +12,13 @@ This section is not necessary to understand the concept of integral, so the read
 Assume we have a graph $f(x)$ and an unknown function $A(x)$ that represents the area under $f(x)$ between the y-axis and the input. We will split into two situations and each situation will explain a different component of integration to construct the full image:
 
 <h4>The main function is zero-degree (constant)</h4>
-If we have $f(x)=c$, the graph of our constructed function will look like <a href="#fig-a13"></a>. If we were to find the area between $0$ and $a$, we could simply calculate $A(a)$ to get the result.
-<div class="figure">
+<aside>
     <figure>
-        <img src="{{ site.url }}/figures/a/13.png" alt="A representation of a constant function's integral">
         <figcaption>A representation of a constant function's integral</figcaption>
+        <img src="{{ site.url }}/figures/a/13.png" alt="A representation of a constant function's integral">
     </figure>
-    <figure>
-        <img src="{{ site.url }}/figures/a/14.png" alt="A representation of a linear function's integral">
-        <figcaption>A representation of a linear function's integral</figcaption>
-    </figure>
-</div>
+</aside>
+If we have $f(x)=c$, the graph of our constructed function will look like <a href="#fig-a13"></a>. If we were to find the area between $0$ and $a$, we could simply calculate $A(a)$ to get the result.
 
 If we move $a$ a $dx$ amount to the right and want to find the area at that point, we plug $A(a+dx)$. If you look at the purple rectangle on the figure, there are two ways to interpret that area:
 
@@ -47,6 +43,12 @@ Then re-arrange the equation:
 Hang on... that essentially stated that the slope of $A(x)$ is the value of $f(x)$; on the other hand, it stated that essentially $f(x)$ is the derivative of $A(x)$! Despite $A(x)$ being unknown in the beginning, we can find a function whose derivative is $f(x)$ to get $A(x)$. Thus, the antiderivative is the area under the graph.
 
 <h4>The main function is first-degree (linear)</h4>
+<aside>
+    <figure>
+        <figcaption>A representation of a linear function's integral</figcaption>
+        <img src="{{ site.url }}/figures/a/14.png" alt="A representation of a linear function's integral">
+    </figure>
+</aside>
 Alright, we have seen the connection between $A(x)$ and $f(x)$, but where are the $\int$ sign and the final $dx$? Assume $f(x)$ is a linear equation with a graph similar to <a href="#fig-a14"></a>. Notice that now our area function will need to account for both the green rectangle and the pink triangle at the top of every rectangle.
 
 If we want to find the area under $f(x)$ from $0$ to $a$, we will need to add the area of all of the slices between $0$ and $a$. The area of each green rectangle is $f(x) \;dx$ and we want to find the sum of all of those areas from $0$ to $a$:
@@ -54,6 +56,7 @@ If we want to find the area under $f(x)$ from $0$ to $a$, we will need to add th
     \int^a_0 f(x) \;dx + \text{pink area}
     = A(a)
 \\]
+
 As you can see, the $\int$ acts both as a $\Sigma$ notation for the sum of the rectangles and $\lim_{dx\to0} f(x)\;dx$<note>This notation is semi-accurate for the sake of simplicity. If you want to understand integral as summation, search "Riemann sum".</note>. Intuitively, you can see that the slope of $f(x)$ will dictate how much the area will grow moving from $a$ to $dx$: the sharper $f(x)$ is, the faster the area will grow and reverse. The integral is the accumulation of change.
 
 Note that the smaller the $dx$, the finer we slice our area, making our pink area approach $0$ and our summation of the green area closer to the actual area. Algebraically, this is because $f(x)=dA/dx$ so the left term will cancel out $dx$, while the pink area will still be multiplied by $dx$ (the base width of the triangle). Eventually, we have:
@@ -180,42 +183,13 @@ This is a quick trick to calculate the integral function that was set up accordi
 
 It is best to show the procedure as an example. Let's say we have the following integral:
 \\[ \int x^3\sin x \;dx \\]
-We identify $u=x^3$ and $v=\sin x$. Next, we set up the <a href="#tab-a3"></a>. For every row on the $u$ column, we take a derivative of the previous row; similarly, we take the antiderivative for every $v$ row. For the sign, you can either denote it on the arrow, make a separate column for it, or negate the results in the $u$ column; the last row of the sign column was left empty as a reminder that you will not take the last derivative into the final result.
-<table id="tab-a3">
-    <caption>Example of the tabular method's table</caption>
-    <tr>
-        <th>Sign</th>
-        <th>$ u $</th>
-        <th>$ v $</th>
-    </tr>
-    <tr>
-        <td>+</td>
-        <td>$ x^3 $</td>
-        <td>$ \sin x $</td>
-    </tr>
-    <tr>
-        <td>-</td>
-        <td>$ 3x^2 $</td>
-        <td>$ -\cos x $</td>
-    </tr>
-    <tr>
-        <td>+</td>
-        <td>$ 6x $</td>
-        <td>$ -\sin x $</td>
-    </tr>
-    <tr>
-        <td>-</td>
-        <td>$ 6 $</td>
-        <td>$ \cos x $</td>
-    </tr>
-    <tr>
-        <td></td>
-        <td>$ 0 $</td>
-        <td>$ \sin x $</td>
-    </tr>
-</table>
-
-Take a look at <a href="#fig-a16"></a> and now look at what one should get as a result. It is easier to remember the method visually than a wordy description.
+<aside>
+    <figure>
+        <figcaption>Integration by part using the tabular method</figcaption>
+        <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
+    </figure>
+</aside>
+We identify $u=x^3$ and $v=\sin x$. Next, we set up the <a href="#fig-a16"></a>. For every row on the $u$ column, we take a derivative of the previous row; similarly, we take the antiderivative for every $v$ row. For the sign, you can either denote it on the arrow, make a separate column for it, or negate the results in the $u$ column; the last row of the sign column was left empty as a reminder that you will not take the last derivative into the final result. Now look at what one should get as a result:
 \\[\begin{aligned}
     \int x^3\sin x \;dx =
     &+ x^3 (-\cos x) \\\\\
@@ -224,11 +198,6 @@ Take a look at <a href="#fig-a16"></a> and now look at what one should get as a 
     &- 6 (\sin x) \\\\\
     =& -x^3\cos x + 3x^2\sin x + 6x\cos x - 6\sin x
 \end{aligned}\\]
-
-<figure>
-    <img src="{{ site.url }}/figures/a/16.png" alt="Integration by part using the tabular method">
-    <figcaption>Integration by part using the tabular method</figcaption>
-</figure>
 
 You need the $u$ column to eventually reach $0$ to make this method work. In case your table gets too long, maybe consider using the original integration by parts formula (<a href="#eq-m5"></a>). Furthermore, do not worry about accidentally going past the stop point, as the $0$ in the $u$ column should remind you that $a\times0=0$.
 
@@ -322,8 +291,7 @@ And if we put **a natural log** on the table after appearing in so many equation
 - The tabular method explanation video: <a href="https://www.youtube.com/watch?v=Yyic5aaXGaw">https://www.youtube.com/watch?v=Yyic5aaXGaw</a>
 - A strongly worded flowchart to solve integrals can be found in <a href="#fig-a18"></a>
 
-
-<figure>
-    <img src="{{ site.url }}/figures/a/18.png" alt="Solving integrals flowchart, courtesy of a deleted Reddit user on r/math">
+<figure class="full-width">
     <figcaption>Solving integrals flowchart, courtesy of a deleted Reddit user on r/math</figcaption>
+    <img src="{{ site.url }}/figures/a/18.png" alt="Solving integrals flowchart, courtesy of a deleted Reddit user on r/math">
 </figure>

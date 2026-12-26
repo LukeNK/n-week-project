@@ -20,21 +20,27 @@ document.querySelectorAll('eq, h2:not([noNumber])').forEach(e => {
     if (e.tagName === 'H2') { chapter++; count = 0; return; }
     count++; checksum.equations++;
 
-    // Create equation number
+    // Create equation
     e.innerHTML = `
-        \\begin{equation*}\\begin{aligned} ${e.innerHTML} \\end{aligned}\\end{equation*}
-        <span>(${chapter}.${count})</span>`;
+        \\begin{equation*}\\begin{aligned} ${e.innerHTML} \\end{aligned}\\end{equation*}`;
 
-    let id = e.id;
-    if (id === '') return;
-    if (e.parentElement.tagName == 'P') {
-        // move ID so user can see the introduction paragraph of the eq
-        e.id = '';
-        e.parentElement.id = id;
+    let id = e.id,
+        name = e.getAttribute('name') || '',
+        ref = `${chapter}.${count}`,
+        aside = document.createElement('aside'),
+        desc = e.querySelector('aside');
+
+    aside.innerHTML = `<span><b>${name}</b> (${ref})</span>`;
+
+    if (desc) {
+        aside.innerHTML += `<small>${desc.innerHTML}</small>`;
+        desc.remove();
     }
 
-    // Add text to link references
-    document.querySelectorAll('a#' + id).forEach(a => {
+    e.insertAdjacentElement('beforebegin', aside);
+
+    if (id === '') return; // only link references if the equation has an id
+    document.querySelectorAll('a[href="#' + id + '"]').forEach(a => {
         a.innerText = `Equation ${chapter}.${count}`;
     });
 });
@@ -55,7 +61,7 @@ document.querySelectorAll('figure:not([comic]), h2:not([noNumber])').forEach(e =
         src = e.querySelector('img').getAttribute('src').split('/').slice(-2),
         caption = e.querySelector('figcaption');
     e.id = 'fig-' + src[0] + src[1].split('.')[0];
-    caption.innerHTML = `<b>${ref}</b>: ${caption.innerText}`;
+    caption.innerHTML = `<b>${ref}</b> ${caption.innerText}`;
 
     // Add text to links that is referencing figures
     document.querySelectorAll(`a[href="#${e.id}"]`).forEach(a => {

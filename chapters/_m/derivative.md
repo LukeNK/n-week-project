@@ -16,15 +16,15 @@ Today is a beautiful day to find the slope of a graph at a point. We remember th
 </eq>
 
 However, what we originally asked is the slope of a graph at one single point, therefore we need to move the two points as close as possible to each other (_the definition of limit_) until they are essentially one point similar to <a href="#fig-a10"></a>. Consider the fact that the y-axis essentially is the output of the function $f(x)$, making $\Delta y=f(x+\Delta x)-f(x)$, we can use limit to describe the fact that the difference $\Delta x$ is getting smaller and smaller ($\Delta x\to0$):
-<eq id="eq-m3">
+<eq id="eq-m3" name="Definition of derivative">
     f'(x)
     = \lim_{\Delta x\to 0} \frac
         {f(x+\Delta x)-f(x)}
         {\Delta x}
 </eq>
 <figure>
-    <img src="{{ site.url }}/figures/a/10.png" style="max-height: 15rem;" alt="Two points approaching each other">
     <figcaption>Two points approaching each other</figcaption>
+    <img src="{{ site.url }}/figures/a/10.png" style="max-height: 15rem;" alt="Two points approaching each other">
 </figure>
 
 Other notations to highlight the fact that the derivative is simply the rate of change of a function at a point is:
@@ -105,11 +105,13 @@ When all rules fail, you can always use the original derivative definition in eq
 
 <h4>Visualizing the product rule</h4>
 <!-- Maybe someday change f(x) to y and df to dy. I won't change it right now because that means redrawing figure m11. -->
+<aside>
+    <figure>
+        <figcaption>Representation of a product between two functions</figcaption>
+        <img src="{{ site.url }}/figures/a/11.png" style="max-height: 15rem;" alt="Representation of a product between two functions">
+    </figure>
+</aside>
 Assume we have two functions: $g(x)$ and $h(x)$, and $f(x)=h\cdot g$. Because it is the multiplication between two functions, you can think of $f(x)$ as the area of a rectangle with $h(x)$ and $g(x)$ as two sides, similar to <a href="#fig-a11"></a>.
-<figure>
-    <img src="{{ site.url }}/figures/a/11.png" style="max-height: 15rem;" alt="Representation of a product between two functions">
-    <figcaption>Representation of a product between two functions</figcaption>
-</figure>
 
 To calculate the rate of change at that point, we need another point $dx$ away from $x$ and $dx\to0$. Furthermore, we need to consider how our two functions "react" to $dx$. We deduct from the formula of derivative:
 \\[
@@ -136,10 +138,12 @@ Because $dx\to0$, we can eliminate that term:
 An anonymous professor once said: "Using the chain rule is like peeling an onion: you have to deal with each layer at a time, and if it is too big you will start crying."
 
 Assume we have $g(h(x))$. We can imagine these two functions like a production line: we put in the raw number $x$, and then the function $h$ will "process" the input before passing it to $g$, after which the output will then be given. This production chain can be visualized in <a href="#fig-a12"></a>. Note that now we denote a tiny change in our input as $dx$, a tiny change in our output as $dy$, and our ultimate goal is to find the ratio $dy/dx$.
-<figure>
-    <img src="{{ site.url }}/figures/a/12.png" alt="Chain rule visualization">
-    <figcaption>Chain rule visualization</figcaption>
-</figure>
+<aside>
+    <figure>
+        <figcaption>Chain rule visualization</figcaption>
+        <img src="{{ site.url }}/figures/a/12.png" alt="Chain rule visualization">
+    </figure>
+</aside>
 
 As we increase our input by a $dx$ amount, it will increase the _output_ of the function $h$ by a $dh$ amount. Similar to the product rule, we manipulate our derivative ratio $dh/dx$ to calculate that change in the output:
 \\[ dh = h'(x) \;dx \\]

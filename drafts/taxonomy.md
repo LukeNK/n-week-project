@@ -32,8 +32,8 @@ A **phylogenetic tree** shows us the hypothesized timeline between the taxa and 
 - **the root** shows the common ancestor of all the taxa in the tree.
 
 <figure>
-    <img src="{{ site.url }}/figures/b/1.png">
     <figcaption>A phylogenetic tree with example types of cladistics trees</figcaption>
+    <img src="{{ site.url }}/figures/b/1.png">
 </figure>
 
 To determine how "close" two taxa are, you simply consider "what is the most recent common ancestor between them?" When when you follow the path between them, just find the lowest point in the graph and remember that: you cannot walk on the same path twice.

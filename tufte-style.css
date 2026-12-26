@@ -1,0 +1,38 @@
+/*
+    This file implements Tufte-style layout
+    This file specifically controls the layout, not the styling
+*/
+
+/* Aside elements */
+aside {
+    float: right;
+    width: calc(var(--empty-margin) - 1rem);
+    margin-right: calc(-1 * var(--empty-margin));
+}
+
+aside + aside {
+    /* for two consecutive <aside> */
+    clear: right;
+}
+
+aside > * {
+    margin: 0;
+    padding: 0;
+}
+
+aside figcaption,
+aside table caption {
+    margin: 0;
+}
+
+/* Full-width elements */
+h1, h2, data, .figure,
+.full-width {
+    clear: right;
+    margin-right: calc(-1 * var(--empty-margin));
+}
+
+table.full-width {
+    margin: 0;
+    width: calc(100% + var(--empty-margin));
+}

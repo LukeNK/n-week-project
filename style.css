@@ -4,6 +4,19 @@
     box-sizing: border-box;
 }
 
+html {
+    --color-red: #ff1f5b;
+    --color-green: #00CD6C;
+    --color-blue: #009ADE;
+    --color-purple: #AF5ABA;
+    --color-yellow: #FFC61E;
+    --color-orange: #F28522;
+    --color-black: #1F1F1F;
+    --color-grey: #A0B1BA;
+
+    --empty-margin: 15rem
+}
+
 body {
     font-family: "Inter", Helvetica, Arial, sans-serif;
     -webkit-print-color-adjust: exact !important;
@@ -63,7 +76,7 @@ nav {
 main {
     margin: auto;
     max-width: 800px;
-    font-size: large;
+    padding-right: var(--empty-margin);
     counter-reset: part chapter section subsection;
 }
 
@@ -74,7 +87,7 @@ h1 {
 h1:not([noNumber])::before {
     display: block;
     font-weight: normal;
-    border-bottom: 1px solid black;
+    border-bottom: 1px solid var(--color-red);
     counter-increment: part;
     content: "Part " counter(part, upper-roman);
 }
@@ -91,7 +104,7 @@ h2:not([noNumber])::before {
     display: block;
     font-weight: normal;
     color: white;
-    background-color: black;
+    background-color: var(--color-blue);
     counter-increment: chapter;
     content: "Chapter " counter(chapter) " ";
     counter-set: section 0;
@@ -101,6 +114,7 @@ h3::before {
     display: inline-block;
     width: 4rem;
     counter-increment: section;
+    color: var(--color-blue);
     content: counter(chapter) "." counter(section) " ";
     counter-set: subsection 0;
 }
@@ -109,6 +123,7 @@ h4::before {
     display: inline-block;
     width: 4rem;
     counter-increment: subsection;
+    color: var(--color-green);
     content: counter(chapter) "." counter(section) "." counter(subsection) " ";
 }
 
@@ -140,15 +155,6 @@ h4::before {
             animation: fadeIn 0.5s forwards;
         }
     }
-
-
-}
-
-mjx-assistive-mml {
-    /* https://github.com/mathjax/MathJax/issues/3348 */
-    text-indent: 0 ! important;
-    bottom: 0;
-    right: 0;
 }
 
 /* Content styling */
@@ -157,7 +163,7 @@ data {
     gap: 1rem;
 }
 data > code {
-    flex: 1  1 0;
+    flex: 1 1 0;
 }
 data > div:last-child {
     border-left: 1px solid black;
@@ -178,85 +184,109 @@ p {
 
 a {
     word-break: break-word;
+    color: var(--color-blue);
+}
+
+aside {
+    /* border-left: 0.25rem solid black; */
+    padding-left: 0.5rem;
+    margin-left: 1rem;
+    font-size: 0.9rem;
+}
+aside + aside {
+    /* for two consecutive <aside> */
+    margin-top: 0.5rem;
 }
 
 note {
     vertical-align: super;
     border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+    color: var(--color-green);
     font-size: 0.75em;
 }
-aside {
-    float: right;
-    width: 30%;
-    border-left: 0.25rem solid black;
-    padding-left: 0.5rem;
-    margin-left: 1rem;
-    font-size: 1rem;
-    cursor: pointer;
-}
-aside + aside {
-    /* for two consecutive <aside> */
-    clear: right;
-    margin-top: 0.5rem;
+aside > b {
+    /* Specifically for notes */
+    color: var(--color-green);
 }
 
 /* figure */
 figure {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
     break-inside: avoid;
+    margin: 1rem 0;
 }
 .figure {
     display: flex;
-    justify-content: space-around;
+    gap: 1rem;
 }
 .figure figure {
+    margin: 0;
     width: 50%;
 }
 figure img {
+    display: block;
     max-height: 50vh;
     max-width: 100%;
+    margin: auto;
 }
 figcaption {
     flex-basis: 100%;
-    text-align: center;
-    margin-top: 1rem;
     font-style: italic;
+
+    b {
+        font-style: normal;
+        color: var(--color-blue);
+    }
 }
 
 /* tables */
 table {
     margin: auto;
-    min-width: 20rem;
+    width: 100%;
     border-collapse: collapse;
     font-size: inherit;
-}
-table caption {
-    margin-top: 1rem;
-    caption-side: bottom;
-    font-style: italic;
-}
-th {
-    background-color: black;
-    color: white;
-}
-th, td {
-    border: 1px solid black;
-    padding: 0.5rem;
-    text-align: center;
+
+    caption {
+        font-style: italic;
+        text-align: left;
+
+        b {
+            font-style: normal;
+            color: var(--color-blue);
+        }
+    }
+
+    th {
+        border: 1px solid var(--color-blue) !important;
+        color: var(--color-blue);
+    }
+    th, td {
+        border: 1px solid var(--color-green);
+        padding: 0.5rem;
+        text-align: center;
+    }
 }
 
 /* equation */
 eq {
     position: relative;
     display: block;
+    /* border: 1px solid black; */
 }
-eq > span {
-    position: absolute; /* Position the span relative to the eq container */
-    right: 0; /* Align to the right */
-    top: 50%; /* Move to the vertical center */
-    transform: translateY(-50%); /* Adjust to center the text vertically */
+aside span {
+    display: block;
+    text-align: right;
+    font-size: medium;
+
+    b {
+        color: var(--color-blue);
+    }
+}
+
+/* Quote */
+blockquote {
+    border-left: 0.25rem solid var(--color-green);
+    padding-left: 0.5rem;
+    margin-right: 0;
 }
 
 @keyframes loading {

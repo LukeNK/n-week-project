@@ -10,12 +10,12 @@ Imagine you get a pencil, can you fill a shape with it by only using dots? You d
 <div class="figure">
     <figure>
         <!-- This is an irregular shape -->
-        <img src="{{ site.url }}/figures/m/1.png">
         <figcaption>Area by using dots</figcaption>
+        <img src="{{ site.url }}/figures/m/1.png">
     </figure>
     <figure>
-        <img src="{{ site.url }}/figures/m/2.png">
         <figcaption>From dots to area</figcaption>
+        <img src="{{ site.url }}/figures/m/2.png">
     </figure>
 </div>
 
@@ -28,8 +28,8 @@ As you can probably observe, it is quite easy to find the the area when the shap
 </eq>
 
 <figure>
-    <img src="{{ site.url }}/figures/m/3.png">
     <figcaption>Area of the rectangle and the triangle</figcaption>
+    <img src="{{ site.url }}/figures/m/3.png">
 </figure>
 Rectangles is the basic shape for us to later construct the formula for the area of other shapes. Let the length be $l$ and height be $h$ (they can be any sides as long as they are two different sides), we have the **the area of the rectangle**:
 <eq>

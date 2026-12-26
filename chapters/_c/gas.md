@@ -26,17 +26,18 @@ The word "negligible" is doing some heavy lifting here. When you compare the siz
 One spectacular failing point of the ideal gas assumption is when you reduce the volume to a very small number. In such a tiny space, the size of a molecule will become at least noticeable compared to the volume of the entire space. Moreover, because the space is so small, a tiny force can easily push a molecule half way across our space. This is also one of the reason why you always hear scientists say the very tiny world are very different from our current scale.
 
 So if all of those properties are satisfied, we have the **ideal gas equation**:
-<eq>
+<eq name="Ideal gas equation">
     PV = nRT \Leftrightarrow R = \frac{PV}{nT}
+    <aside>
+        $P$ pressure;
+        <br>$V$ volume;
+        <br>$n$ number of molecules;
+        <br>$R$ ideal gas constant; and
+        <br>$T$ temperature.
+    </aside>
 </eq>
-where:
-- $P$ is the pressure;
-- $V$ is the volume;
-- $n$ is the number of molecules;
-- $R$ is the ideal gas constant; and
-- $T$ is the temperature.
 
-The Author did not specified the units in the above equation and there ia a very good reason for that. Unlike other constants, the ideal gas constant does not have one _mostly agreed upon_ value due to unit. That is when when you want to use this equation, please check the unit of your &R& before plugging in other variables. However, if you caught yourself using litre, standard atmosphere, kelvin, and mol, the **ideal gas constant** is:
+The Author did not specified the units in the above equation and there ia a very good reason for that. Unlike other constants, the ideal gas constant does not have one _mostly agreed upon_ value due to unit. That is when when you want to use this equation, please check the unit of your $R$ before plugging in other variables. However, if you caught yourself using litre, standard atmosphere, kelvin, and mol, the **ideal gas constant** is:
 <eq>
     R = 0.082057 \frac{\text{L}\cdot\text{atm}}{\text{K}\cdot\text{mol}}
 </eq>
