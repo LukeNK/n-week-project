@@ -3,7 +3,7 @@ layout: draft
 title: Integration with Partial Freaction
 prerequisites:
     - m-integral
-    - m-poly-div
+    - m-part-frac
 ---
 
 ### Partial fraction
