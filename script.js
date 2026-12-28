@@ -31,6 +31,7 @@ document.querySelectorAll('eq, h2:not([noNumber])').forEach(e => {
         desc = e.querySelector('aside');
 
     aside.innerHTML = `<span><b>${name}</b> (${ref})</span>`;
+    aside.classList.add('eq');
 
     if (desc) {
         aside.innerHTML += `<small>${desc.innerHTML}</small>`;
@@ -99,6 +100,7 @@ document.querySelectorAll('note, h2:not([noNumber])').forEach(e => {
     e.innerHTML = `[${ref}]`;
 
     aside.id = `note-${ref}`;
+    aside.classList.add('note');
     aside.addEventListener('click', () => {
         window.location.hash = `#note-${ref}`;
     });

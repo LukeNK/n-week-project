@@ -7,7 +7,6 @@
 aside {
     float: right;
     width: calc(var(--empty-margin) - 1rem);
-    margin-right: calc(-1 * var(--empty-margin));
 }
 
 aside + aside {
@@ -29,10 +28,29 @@ aside table caption {
 h1, h2, data, .figure,
 .full-width {
     clear: right;
-    margin-right: calc(-1 * var(--empty-margin));
 }
 
 table.full-width {
     margin: 0;
-    width: calc(100% + var(--empty-margin));
+    width: 100%;
+}
+
+@media print, (min-width: 800px)  {
+    /* Actual Tufte-style layout only when the screen is wide enough */
+    main {
+        padding-right: var(--empty-margin);
+    }
+
+    aside {
+        margin-right: calc(-1 * var(--empty-margin));
+    }
+
+    h1, h2, data, .figure,
+    .full-width {
+        margin-right: calc(-1 * var(--empty-margin));
+    }
+
+    table.full-width {
+        width: calc(100% + var(--empty-margin));
+    }
 }

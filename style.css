@@ -14,7 +14,7 @@ html {
     --color-black: #1F1F1F;
     --color-grey: #A0B1BA;
 
-    --empty-margin: 15rem
+    --empty-margin: 15rem;
 }
 
 body {
@@ -76,7 +76,6 @@ nav {
 main {
     margin: auto;
     max-width: 800px;
-    padding-right: var(--empty-margin);
     counter-reset: part chapter section subsection;
 }
 
@@ -313,5 +312,29 @@ blockquote {
     }
     main {
         max-width: none;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    main {
+        width: 100%;
+    }
+
+    /* For equations on small screens */
+    eq {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+    aside.eq {
+        width: unset;
+    }
+
+    aside:not([class]) {
+        /* Figures */
+        border-left: 0.25rem solid var(--color-blue);
+    }
+
+    aside.note {
+        border-left: 0.25rem solid var(--color-green);
     }
 }
