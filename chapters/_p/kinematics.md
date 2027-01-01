@@ -60,3 +60,59 @@ In case you do not have time (puns intended), you do have this particular equati
 </eq>
 
 In kinematics exercises, you will need to pick two points in the journey that you have the most information. They are usually the start and the end, but they could be two different points that the question give you.
+
+### From translational to angular motion
+First, we need to remember the following geometric formula:
+<eq name="Circle circumference">
+    c = 2r \pi
+    <aside>
+        $r$ radius so $2r$ is diameter
+    </aside>
+</eq>
+
+Second point to remember is that angles are dimensionless. They are purely expressing the ratio between certain things. For example, in radian, we are expressing the ratio between the circumference and radius. Therefore, if we multiply the ratio by the raidus, we get the circumference! So in pure mathematical terms, we have:
+\\[
+    c = 2\pi r \Rightarrow 2\pi = \frac{c}{r}
+\\]
+
+So if $2\pi$ is full circumference, then an arc (which is just a part of the entire circumference) must have the following relationship:
+<eq name="Arc length">
+    d = r\theta
+    <aside>
+        $r$ in radian
+    </aside>
+</eq>
+
+Finally, we also need to understand the connection between revolution and angle. If something made one complete revolution, then that means that they have turned the entire $2\pi\text{ rad}=360^\circ$; meanwhile, it had also rolled the entire circumference. After that, you can quickly use ratio to deduct things: what if your circle had only rolled half of a revolution? Then the angle completed must be half of a full revolution, so it had only gone past $180^\circ$! Therefore, the basic formula to connect all three together is:
+<eq>
+    1\text{ rev} = 2\pi\text{ rad} = 2\pi r \text{ length}
+</eq>
+<!--
+    Aside figure for triangle relationship
+    revolution < number of 360 > angle < ratio > circumference < number of circumference >
+-->
+
+Here is the table to give you the connection between all the formula that we have. Note that "translational" can also be called "tangential" or "linear", and "rotation" can also be "angular". Watch out for those words in your problem because they are the hint that you will need to use these equations.
+<table>
+    <caption>Translational to Rotational Kinematics</caption>
+    <tr>
+        <th>Translational</th>
+        <th>Rotational</th>
+        <th>Formula</th>
+    </tr>
+    <tr>
+        <td>$d$ distance</td>
+        <td>$\theta$ angle</td>
+        <td>$d= r \theta$</td>
+    </tr>
+    <tr>
+        <td>$v$ velocity</td>
+        <td>$\omega$ angular velocity</td>
+        <td>$v = r \omega$</td>
+    </tr>
+    <tr>
+        <td>$a$ acceleration</td>
+        <td>$\alpha$ angular acceleration</td>
+        <td>$a = r \alpha$</td>
+    </tr>
+</table>

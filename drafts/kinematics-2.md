@@ -1,11 +1,7 @@
 ---
 layout: draft
-title: Rotational Kinematics
+title: Kinematics With Calculus
 prerequisites:
     - p-kinematics
+    - m-integral-app
 ---
-
-### Angular kinematics
-Angular acceleration is not radial acceleration.
-
-### Tangential values
