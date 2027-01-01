@@ -1,0 +1,352 @@
+---
+---
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luke's n-week-project</title>
+    <link rel="shortcut icon" href="https://lukenk.github.io/print/letterhead.svg" type="image/x-icon">
+
+    <link rel="stylesheet" href="{{ site.url }}/style.css">
+    <style>
+        @keyframes pulse {
+            0% {
+                /* stroke-width: 2; */
+                opacity: 1;
+            }
+            100% {
+                /* stroke-width: 5; */
+                opacity: 0.5;
+            }
+        }
+
+        html {
+            --color-bright: #A0B1BA;
+            --color-dark: #536067;
+            --color-darker: #313b41;
+            --color-background: #1f1f1f;
+            --filter-shadow: drop-shadow(4px 4px 1px black);
+        }
+
+        body {
+            background-color: var(--color-background);
+            padding: 0;
+            margin: 0;
+        }
+
+        svg {
+            display: block;
+            margin: auto;
+        }
+
+        circle {
+            &:not(.background) {
+                stroke: var(--color-bright);
+                stroke-width: 2;
+                fill: #1f1f1faa; /* Make the circle semi-transparent */
+                r: 5;
+                cursor: pointer;
+            }
+
+            &.require {
+                r: 10;
+            }
+            &.prereq {
+                fill: var(--color-bright);
+                r: 10;
+                filter: var(--filter-shadow);
+            }
+
+            &.background {
+                fill: none;
+                stroke: var(--color-darker);
+                stroke-width: 1;
+            }
+        }
+
+        text {
+            fill: var(--color-dark);
+            stroke: var(--color-background);
+            stroke-width: 3;
+            paint-order: stroke;
+            font-size: 0.75rem;
+
+            &:hover, &.active {
+                fill: var(--color-bright);
+            }
+
+            &.subject {
+                fill: var(--color-darker);
+                font-size: 1rem;
+                stroke: none;
+                font-weight: bold;
+            }
+        }
+
+        line {
+            &.connect {
+                stroke: var(--color-dark);
+                stroke-width: 1;
+                stroke-dasharray: 5, 25;
+            }
+            &.require {
+                stroke: var(--color-bright);
+                stroke-width: 2;
+                stroke-dasharray: 5, 5;
+            }
+            /* &.require:not(.prereq) {
+                animation: pulse 1s infinite alternate;
+            } */
+            &.prereq {
+                stroke: var(--color-bright);
+                stroke-width: 3;
+                stroke-dasharray: none;
+                filter: var(--filter-shadow);
+                transition: stroke-width 0.5s, stroke 0.5s;
+            }
+
+            &.background {
+                stroke: var(--color-darker);
+                stroke-width: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Import data -->
+    {% for collection in site.collections %}
+        {% for page in collection.docs %}
+            <data
+                subject="{{ collection.name }}"
+                chapter="{{ page.url | slice: 1, page.url.size | replace: '/', '-' }}"
+                prerequisites="{{ page.prerequisites | join: ',' }}"
+                draft="{% if page.layout == 'draft'%}true{% endif%}"
+            ></data>
+        {% endfor %}
+    {% endfor %}
+
+    <!--
+        Each dot represents a chapter, each line represents a prerequisite.
+        Unfinished level does not have dot, but still have lines
+        the dots make a circle, with the inner circle represents chapter in the lower levels
+    -->
+
+    <svg width="600" height="600">
+        <g id="legend">
+            <circle cx="10" cy="10" r="5"></circle>
+            <text x="25" y="15" class="active">Chapter</text>
+            <circle cx="10" cy="30" r="10" class="prereq"></circle>
+            <text x="25" y="35" class="active">Prerequisite</text>
+            <circle cx="10" cy="50" r="10" class="require"></circle>
+            <text x="25" y="55" class="active">Dependent</text>
+        </g>
+        <g id="line"></g>
+        <g id="text"></g>
+        <g id="dot"></g>
+    </svg>
+</body>
+
+<script src="{{ site.url }}/level.js"></script>
+<script>
+    // Split to svg group to make sure the z-index prioritize the dot
+    const svg = document.querySelector("svg"),
+        svgLegend = document.getElementById("legend"),
+        svgLine = document.getElementById("line"),
+        svgText = document.getElementById("text"),
+        svgDot = document.getElementById("dot"),
+        centreOffset = 10; // Offset to make sure the circle is not cut off
+
+    // Draw lines between two circle
+    function drawLine(from, to, type) {
+        // Check if the line already exists
+        const existingLine = svgLine.querySelector("line[from='" + from.id + "'][to='" + to.id + "']");
+        if (existingLine) {
+            if (!existingLine.classList.contains(type))
+                existingLine.classList.add(type);
+            return;
+        };
+
+        // Draw line
+        let line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", from.getAttribute("cx"));
+        line.setAttribute("y1", from.getAttribute("cy"));
+        line.setAttribute("x2", to.getAttribute("cx"));
+        line.setAttribute("y2", to.getAttribute("cy"));
+        line.setAttribute("from", from.id);
+        line.setAttribute("to", to.id);
+        line.classList.add(type);
+        svgLine.appendChild(line);
+    }
+
+    // Draw text from ID
+    function highlightText(id) {
+        document.querySelector("text[for='" + id + "']").classList.add('active');
+    }
+
+    // Show prerequisites
+    function viewTree(dot) {
+        const prerequisites = chapters[dot.id].prerequisites;
+        dot.classList.add('prereq');
+        highlightText(dot.id);
+
+        // Show only the dots that are prerequisites, recursively
+        for (const prereq of prerequisites) {
+            const preDot = document.getElementById(prereq);
+            if (preDot) {
+                drawLine(dot, preDot, 'prereq');
+                viewTree(preDot);
+                viewLeaves(preDot.id, 1);
+            }
+        }
+    }
+
+    // Show the chapters that require this chapter, recursively
+    function viewLeaves(chapterId, call) {
+        for (const id in chapters) {
+            const chapter = chapters[id];
+            if (!chapter.prerequisites.includes(chapterId)) continue;
+
+            const dot = document.getElementById(id);
+            if (!dot) continue;
+
+            if (call == 0) {
+                // Initial call from the third scan to draw connect lines
+                drawLine(dot, document.getElementById(chapterId), 'connect');
+                viewLeaves(dot.id, 0);
+            } else {
+                // Call when user click on a chapter
+                if (call == 1) {
+                    drawLine(dot, document.getElementById(chapterId), 'require');
+                    highlightText(dot.id);
+                }
+                dot.classList.add('require');
+                viewLeaves(dot.id, call + 1);
+            }
+        }
+    }
+
+    // make svg take the entire window, can use Math.max for a scrollable map
+    const maxLength = Math.min(window.innerHeight, window.innerWidth) - 20;
+    svg.setAttribute("width", maxLength);
+    svg.setAttribute("height", maxLength);
+    svgLegend.setAttribute("transform", `translate(${maxLength - 200}, ${maxLength - 100})`);
+
+    // First scan for the maximum level and the chapter count of each subject per level
+    let maxLevel = 0, subjectLevelCounts = {};
+    for (const id in chapters) {
+        const chapter = chapters[id];
+        if (chapter.level > maxLevel)
+            maxLevel = chapter.level;
+
+        if (!subjectLevelCounts[chapter.subject])
+            subjectLevelCounts[chapter.subject] = {};
+
+        const levelCounts = subjectLevelCounts[chapter.subject];
+        levelCounts[chapter.level] = (levelCounts[chapter.level] || 0) + 1;
+    }
+
+    // Allocate each subject an angle based on its largest chapter count at one level.
+    const subjectAngleWeights = {};
+    for (const subject in subjectLevelCounts) {
+        subjectAngleWeights[subject] = Math.max(...Object.values(subjectLevelCounts[subject]));
+    }
+
+    // Allocate each level a radial width based on its total chapter count across subjects.
+    const levelWeights = [];
+    for (let level = 0; level <= maxLevel; level++) {
+        levelWeights[level] = Object.values(subjectLevelCounts).reduce((total, levelCounts) => total + (levelCounts[level] || 0), 0);
+    }
+    const totalLevelWeight = levelWeights.reduce((sum, weight) => sum + weight, 0);
+    const levelRadii = [0];
+    for (let level = maxLevel; level >= 0; level--) {
+        levelRadii.push(levelRadii[levelRadii.length - 1] + maxLength * levelWeights[level] / totalLevelWeight);
+    }
+    levelRadii[levelRadii.length - 1] = maxLength;
+
+    // Draw background circles for levels
+    for (let i = 1; i < levelRadii.length; i++) {
+        let circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", centreOffset);
+        circle.setAttribute("cy", centreOffset);
+        circle.setAttribute("r", levelRadii[i]);
+        circle.classList.add('background');
+        svgLine.appendChild(circle);
+    }
+
+    // Find the sum to calculate the angle for each subject
+    // this way we can distribute the subjects evenly
+    let subjectIndexSum = 0;
+    for (const subject in subjectAngleWeights)
+        subjectIndexSum += subjectAngleWeights[subject];
+
+    // Second scan for each chapter to draw visual
+    let curSubject = '', curSubjectIndex = 0, curSubjectAngle = 0, nextSubjectAngle = 0;
+    for (const id in chapters) {
+        // If the subject changes, draw a line to separate the subjects
+        if (curSubject != chapters[id].subject) {
+            curSubjectIndex += subjectAngleWeights[curSubject] || 0;
+            curSubject = chapters[id].subject;
+            curSubjectAngle = (Math.PI / 2) * (curSubjectIndex / subjectIndexSum);
+            nextSubjectAngle = (Math.PI / 2) * ((curSubjectIndex + subjectAngleWeights[curSubject]) / subjectIndexSum);
+
+            if (curSubjectAngle != 0) {
+                // Skip the first line, which is the top line, for artistic purposes
+                let line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", centreOffset);
+                line.setAttribute("y1", centreOffset);
+                // Make the line longer than the circle to make sure it covers the entire square
+                line.setAttribute("x2", (maxLength + 500) * Math.cos(curSubjectAngle) + centreOffset);
+                line.setAttribute("y2", (maxLength + 500) * Math.sin(curSubjectAngle) + centreOffset);
+                line.classList.add('background');
+                svgLine.appendChild(line);
+            }
+
+            // Draw the subject name in the middle of the angle
+            let text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            const outerLevelMidpoint = (levelRadii[maxLevel] + levelRadii[maxLevel + 1]) / 2;
+            text.setAttribute("x", outerLevelMidpoint * Math.cos((curSubjectAngle + nextSubjectAngle) / 2));
+            text.setAttribute("y", outerLevelMidpoint * Math.sin((curSubjectAngle + nextSubjectAngle) / 2));
+            text.setAttribute("text-anchor", "middle");
+            text.classList.add('subject');
+            text.textContent = curSubject;
+            svgText.appendChild(text);
+        }
+
+        const chapter = chapters[id];
+        let dot = document.createElementNS("http://www.w3.org/2000/svg", "circle"),
+            angle = curSubjectAngle + Math.random() * (nextSubjectAngle - curSubjectAngle), // Randomize the angle a bit to avoid overlap
+            levelIndex = maxLevel - chapter.level,
+            levelInnerRadius = levelRadii[levelIndex],
+            levelWidth = levelRadii[levelIndex + 1] - levelInnerRadius,
+            length = levelInnerRadius + Math.random() * 0.8 * levelWidth; // Randomize the position a bit to avoid overlap
+        let x = length * Math.cos(angle) + centreOffset,
+            y = length * Math.sin(angle) + centreOffset;
+
+        dot.setAttribute("cx", x);
+        dot.setAttribute("cy", y);
+        dot.setAttribute("id", id);
+        dot.setAttribute("prerequisites", chapter.prerequisites.join(","));
+        dot.setAttribute("onclick", "viewTree(this); viewLeaves(this.id, 1);");
+        dot.setAttribute("title", id);
+        svgDot.appendChild(dot);
+
+        let text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", x + 15);
+        text.setAttribute("y", y + 2.5);
+        text.setAttribute("for", id);
+        text.textContent = id.split('-').slice(1).join(' '); // Remove the subject from the text
+        svgText.appendChild(text);
+    }
+
+    // Third scan for each chapter to draw lines between prerequisites
+    for (const id in chapters) viewLeaves(id, 0);
+
+    // Firefox does not apply CSS radius to SVG, so we apply it manually
+    if (navigator.userAgent.includes("Firefox")) {
+        const circles = document.querySelectorAll("#dot circle");
+        circles.forEach(circle => {
+            circle.setAttribute("r", 10);
+        });
+    }
+</script>
