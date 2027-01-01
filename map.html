@@ -252,13 +252,24 @@
         subjectAngleWeights[subject] = Math.max(...Object.values(subjectLevelCounts[subject]));
     }
 
+    // Allocate each level a radial width based on its largest chapter count in any subject.
+    const levelWeights = [];
+    for (let level = 0; level <= maxLevel; level++) {
+        levelWeights[level] = Math.max(...Object.values(subjectLevelCounts).map(levelCounts => levelCounts[level] || 0));
+    }
+    const totalLevelWeight = levelWeights.reduce((sum, weight) => sum + weight, 0);
+    const levelRadii = [0];
+    for (let level = maxLevel; level >= 0; level--) {
+        levelRadii.push(levelRadii[levelRadii.length - 1] + maxLength * levelWeights[level] / totalLevelWeight);
+    }
+    levelRadii[levelRadii.length - 1] = maxLength;
+
     // Draw background circles for levels
-    const levelLength = maxLength / (maxLevel + 1); // The length of each level
-    for (let i = 1; i <= maxLevel + 1; i++) {
+    for (let i = 1; i < levelRadii.length; i++) {
         let circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         circle.setAttribute("cx", centreOffset);
         circle.setAttribute("cy", centreOffset);
-        circle.setAttribute("r", i * levelLength);
+        circle.setAttribute("r", levelRadii[i]);
         circle.classList.add('background');
         svgLine.appendChild(circle);
     }
@@ -293,8 +304,9 @@
 
             // Draw the subject name in the middle of the angle
             let text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            text.setAttribute("x", (maxLength - levelLength*0.5) * Math.cos((curSubjectAngle + nextSubjectAngle) / 2));
-            text.setAttribute("y", (maxLength - levelLength*0.5) * Math.sin((curSubjectAngle + nextSubjectAngle) / 2));
+            const outerLevelMidpoint = (levelRadii[maxLevel] + levelRadii[maxLevel + 1]) / 2;
+            text.setAttribute("x", outerLevelMidpoint * Math.cos((curSubjectAngle + nextSubjectAngle) / 2));
+            text.setAttribute("y", outerLevelMidpoint * Math.sin((curSubjectAngle + nextSubjectAngle) / 2));
             text.setAttribute("text-anchor", "middle");
             text.classList.add('subject');
             text.textContent = curSubject;
@@ -304,7 +316,10 @@
         const chapter = chapters[id];
         let dot = document.createElementNS("http://www.w3.org/2000/svg", "circle"),
             angle = curSubjectAngle + Math.random() * (nextSubjectAngle - curSubjectAngle), // Randomize the angle a bit to avoid overlap
-            length = maxLength - (chapter.level + 1 - Math.random() * 0.8) * levelLength; // Randomize the position a bit to avoid overlap
+            levelIndex = maxLevel - chapter.level,
+            levelInnerRadius = levelRadii[levelIndex],
+            levelWidth = levelRadii[levelIndex + 1] - levelInnerRadius,
+            length = levelInnerRadius + Math.random() * 0.8 * levelWidth; // Randomize the position a bit to avoid overlap
         let x = length * Math.cos(angle) + centreOffset,
             y = length * Math.sin(angle) + centreOffset;
 
