@@ -483,7 +483,7 @@
         subjectAngleWeights[subject] = Math.max(...Object.values(subjectLevelCounts[subject]));
     }
 
-    // Allocate each level a radial width based on its total chapter count across subjects.
+    // Allocate each level an area based on its total chapter count across subjects.
     const levelWeights = [];
     for (let level = 0; level <= maxLevel; level++) {
         levelWeights[level] = Object.values(subjectLevelCounts).reduce((total, levelCounts) => total + (levelCounts[level] || 0), 0);
@@ -491,7 +491,9 @@
     const totalLevelWeight = levelWeights.reduce((sum, weight) => sum + weight, 0);
     const levelRadii = [0];
     for (let level = maxLevel; level >= 0; level--) {
-        levelRadii.push(levelRadii[levelRadii.length - 1] + maxLength * levelWeights[level] / totalLevelWeight);
+        const previousRadius = levelRadii[levelRadii.length - 1];
+        const levelArea = maxLength * maxLength * levelWeights[level] / totalLevelWeight;
+        levelRadii.push(Math.sqrt(previousRadius * previousRadius + levelArea));
     }
     levelRadii[levelRadii.length - 1] = maxLength;
 
