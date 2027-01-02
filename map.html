@@ -7,8 +7,19 @@
     <title>Luke's n-week-project</title>
     <link rel="shortcut icon" href="https://lukenk.github.io/print/letterhead.svg" type="image/x-icon">
 
-    <link rel="stylesheet" href="{{ site.url }}/style.css">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", Helvetica, Arial, sans-serif;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
         @keyframes pulse {
             0% {
                 /* stroke-width: 2; */
@@ -32,11 +43,127 @@
             background-color: var(--color-background);
             padding: 0;
             margin: 0;
+            height: 100vh;
+        }
+
+        .map-layout {
+            display: grid;
+            grid-template-columns: minmax(18rem, 38%) minmax(0, 1fr);
+            height: 100%;
+        }
+
+        .chapter-panel {
+            overflow-y: auto;
+            padding: 1rem;
+            color: var(--color-bright);
+        }
+
+        .chapter-panel p {
+            text-indent: 0;
+        }
+
+        .chapter-panel ul {
+            padding-left: 1.5rem;
+        }
+
+        #navLevels {
+            font-size: 0.85rem;
+            border-collapse: collapse;
+            width: 100%;
+            color: var(--color-bright);
+        }
+
+        #navLevels th,
+        #navLevels td {
+            padding: 0.35rem 0.4rem;
+            border: 0;
+            border-bottom: 1px solid var(--color-darker);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        #navLevels th {
+            padding-top: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        #navLevels tr[id] {
+            transition: color 0.2s, background-color 0.2s;
+        }
+
+        #navLevels tr[id]:hover {
+            color: var(--color-bright);
+            background-color: var(--color-darker);
+        }
+
+        #navLevels a {
+            color: var(--color-dark);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        #navLevels tr[id]:hover a,
+        #navLevels a:hover {
+            color: var(--color-bright);
+            text-decoration: underline;
+        }
+
+        #navLevels button {
+            border: none;
+            outline: none;
+            width: 2rem;
+            height: 2rem;
+            cursor: pointer;
+            background: transparent;
+            color: var(--color-dark);
+            transition: color 0.2s;
+        }
+
+        #navLevels tr[id]:hover button,
+        #navLevels button:focus-visible {
+            color: var(--color-bright);
+        }
+
+        #navLevels button:focus-visible {
+            outline: 1px dashed var(--color-bright);
+            outline-offset: 2px;
+        }
+
+        .map-panel {
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
 
         svg {
             display: block;
-            margin: auto;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                height: auto;
+            }
+
+            .map-layout {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+            }
+
+            .chapter-panel {
+                overflow: visible;
+            }
+
+            .map-panel {
+                height: min(80vh, 700px);
+                min-height: 320px;
+            }
         }
 
         circle {
@@ -132,23 +259,109 @@
         the dots make a circle, with the inner circle represents chapter in the lower levels
     -->
 
-    <svg width="600" height="600">
-        <g id="legend">
-            <circle cx="10" cy="10" r="5"></circle>
-            <text x="25" y="15" class="active">Chapter</text>
-            <circle cx="10" cy="30" r="10" class="prereq"></circle>
-            <text x="25" y="35" class="active">Prerequisite</text>
-            <circle cx="10" cy="50" r="10" class="require"></circle>
-            <text x="25" y="55" class="active">Dependent</text>
-        </g>
-        <g id="line"></g>
-        <g id="text"></g>
-        <g id="dot"></g>
-    </svg>
+    <div class="map-layout">
+        <aside class="chapter-panel">
+            <p>In the following table, you can see the list of all chapters. Click on the "〇" button to view the prerequisite tree for each chapter. Think of this like a tech tree in video games because learning builds upon previous knowledge.</p>
+            <ul>
+                <li>⬤ - the current chapter</li>
+                <li>▲ - chapters that are required by the current chapter</li>
+                <li>▼ - chapters that require the current chapter</li>
+                <li>〇 - irrelevant chapters</li>
+            </ul>
+            <table id="navLevels"></table>
+        </aside>
+        <div id="mapPanel" class="map-panel">
+            <svg width="600" height="600">
+                <g id="legend">
+                    <circle cx="10" cy="10" r="5"></circle>
+                    <text x="25" y="15" class="active">Chapter</text>
+                    <circle cx="10" cy="30" r="10" class="prereq"></circle>
+                    <text x="25" y="35" class="active">Prerequisite</text>
+                    <circle cx="10" cy="50" r="10" class="require"></circle>
+                    <text x="25" y="55" class="active">Dependent</text>
+                </g>
+                <g id="line"></g>
+                <g id="text"></g>
+                <g id="dot"></g>
+            </svg>
+        </div>
+    </div>
 </body>
 
 <script src="{{ site.url }}/level.js"></script>
 <script>
+    // Output result as table, with each row is a level
+    const table = document.getElementById('navLevels');
+    let currentLevel = -1;
+    sortedChapters.forEach(chapter => {
+        const level = chapters[chapter].level;
+        if (level !== currentLevel) {
+            currentLevel = level;
+            table.innerHTML += `<tr><th colspan="4">Level ${level}</th></tr>`;
+        }
+
+        let link = chapter.replace('-', '/');
+
+        table.innerHTML += `<tr id="nav-${chapter}" prerequisites="${chapters[chapter].prerequisites.join(',')}">
+            <td><button onclick="viewTableTree(this, true); viewTableLeaves('${chapter}'); if (!syncingFromMap) { clearMapSelection(); selectMapNode(document.getElementById('${chapter}')); }">〇</button></td>
+            <td>${chapter}</td>
+            ${chapters[chapter].draft ?
+                `<td colspan="2">
+                    <a href="{{ site.url }}/${link}">Final draft</a>
+                </td>`
+                : `<td><a href="{{ site.url }}/${link}">Excerpt</a></td>
+                    <td><a href="{{ site.url }}/full#${chapter}">Full</a></td>`
+            }
+        </tr>`;
+    });
+
+    let syncingFromMap = false;
+
+    function syncTableFromMap(chapterId) {
+        const button = document.getElementById(`nav-${chapterId}`).querySelector('button');
+        syncingFromMap = true;
+        try {
+            button.click();
+        } finally {
+            syncingFromMap = false;
+        }
+    }
+
+    function viewTableTree(button, firstCall) {
+        const curRow = button.parentElement.parentElement;
+        const prerequisites = curRow.getAttribute('prerequisites').split(',');
+
+        if (firstCall) {
+            document.querySelectorAll('#navLevels tr[id]').forEach(row => {
+                row.style.opacity = '0.1';
+                row.querySelector('button').innerText = '〇';
+            });
+
+            curRow.querySelector('button').innerText = '⬤';
+        }
+
+        prerequisites.forEach(prereq => {
+            const row = document.getElementById(`nav-${prereq}`);
+            if (row) {
+                row.style.opacity = '1';
+                row.querySelector('button').innerText = '▲';
+                viewTableTree(row.querySelector('button'));
+            }
+        });
+
+        curRow.style.opacity = '1';
+    }
+
+    function viewTableLeaves(chapterId) {
+        document.querySelectorAll('#navLevels tr[id]').forEach(row => {
+            if (row.getAttribute('prerequisites').split(',').includes(chapterId)) {
+                row.style.opacity = '1';
+                row.querySelector('button').innerText = '▼';
+                viewTableLeaves(row.id.slice(4));
+            }
+        });
+    }
+
     // Split to svg group to make sure the z-index prioritize the dot
     const svg = document.querySelector("svg"),
         svgLegend = document.getElementById("legend"),
@@ -226,8 +439,26 @@
         }
     }
 
+    function selectMapNode(dot) {
+        viewTree(dot);
+        viewLeaves(dot.id, 1);
+    }
+
+    function clearMapSelection() {
+        document.querySelectorAll("#dot circle").forEach(dot => {
+            dot.classList.remove("prereq", "require");
+        });
+        document.querySelectorAll("#text text.active").forEach(text => {
+            text.classList.remove("active");
+        });
+        svgLine.querySelectorAll("line.prereq, line.require").forEach(line => {
+            line.classList.remove("prereq", "require");
+        });
+    }
+
     // make svg take the entire window, can use Math.max for a scrollable map
-    const maxLength = Math.min(window.innerHeight, window.innerWidth) - 20;
+    const mapPanel = document.getElementById("mapPanel");
+    const maxLength = Math.min(mapPanel.clientHeight, mapPanel.clientWidth) - 20;
     svg.setAttribute("width", maxLength);
     svg.setAttribute("height", maxLength);
     svgLegend.setAttribute("transform", `translate(${maxLength - 200}, ${maxLength - 100})`);
@@ -327,7 +558,7 @@
         dot.setAttribute("cy", y);
         dot.setAttribute("id", id);
         dot.setAttribute("prerequisites", chapter.prerequisites.join(","));
-        dot.setAttribute("onclick", "viewTree(this); viewLeaves(this.id, 1);");
+        dot.setAttribute("onclick", "selectMapNode(this); syncTableFromMap(this.id);");
         dot.setAttribute("title", id);
         svgDot.appendChild(dot);
 
