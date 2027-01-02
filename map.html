@@ -51,9 +51,6 @@
             &.require {
                 r: 10;
             }
-            &.chapter {
-                r: 10;
-            }
             &.prereq {
                 fill: var(--color-bright);
                 r: 10;
@@ -84,27 +81,6 @@
                 stroke: none;
                 font-weight: bold;
             }
-
-            &.level {
-                fill: var(--color-darker);
-                stroke: none;
-                font-weight: bold;
-            }
-
-            &.level-number {
-                fill: var(--color-bright);
-                stroke: var(--color-background);
-                stroke-width: 1;
-                font-size: 8px;
-                font-weight: bold;
-                text-anchor: middle;
-                dominant-baseline: central;
-                pointer-events: none;
-            }
-
-            &.level-number.prereq {
-                fill: var(--color-background);
-            }
         }
 
         line {
@@ -114,7 +90,7 @@
                 stroke-dasharray: 5, 25;
             }
             &.require {
-                stroke: var(--color-dark);
+                stroke: var(--color-bright);
                 stroke-width: 2;
                 stroke-dasharray: 5, 5;
             }
@@ -153,12 +129,12 @@
     <!--
         Each dot represents a chapter, each line represents a prerequisite.
         Unfinished level does not have dot, but still have lines
-        Chapters spawn at random positions in the viewport.
+        the dots make a circle, with the inner circle represents chapter in the lower levels
     -->
 
     <svg width="600" height="600">
         <g id="legend">
-            <circle cx="10" cy="10" r="10" class="chapter"></circle>
+            <circle cx="10" cy="10" r="5"></circle>
             <text x="25" y="15" class="active">Chapter</text>
             <circle cx="10" cy="30" r="10" class="prereq"></circle>
             <text x="25" y="35" class="active">Prerequisite</text>
@@ -168,7 +144,6 @@
         <g id="line"></g>
         <g id="text"></g>
         <g id="dot"></g>
-        <g id="level-text"></g>
     </svg>
 </body>
 
@@ -180,7 +155,7 @@
         svgLine = document.getElementById("line"),
         svgText = document.getElementById("text"),
         svgDot = document.getElementById("dot"),
-        svgLevelText = document.getElementById("level-text");
+        centreOffset = 10; // Offset to make sure the circle is not cut off
 
     // Draw lines between two circle
     function drawLine(from, to, type) {
@@ -213,7 +188,6 @@
     function viewTree(dot) {
         const prerequisites = chapters[dot.id].prerequisites;
         dot.classList.add('prereq');
-        svgLevelText.querySelector("text[for='" + dot.id + "']").classList.add('prereq');
         highlightText(dot.id);
 
         // Show only the dots that are prerequisites, recursively
@@ -252,24 +226,102 @@
         }
     }
 
-    const mapWidth = window.innerWidth;
-    const mapHeight = window.innerHeight;
-    svg.setAttribute("width", mapWidth);
-    svg.setAttribute("height", mapHeight);
-    svgLegend.setAttribute("transform", `translate(${Math.max(0, mapWidth - 200)}, ${Math.max(0, mapHeight - 70)})`);
+    // make svg take the entire window, can use Math.max for a scrollable map
+    const maxLength = Math.min(window.innerHeight, window.innerWidth) - 20;
+    svg.setAttribute("width", maxLength);
+    svg.setAttribute("height", maxLength);
+    svgLegend.setAttribute("transform", `translate(${maxLength - 200}, ${maxLength - 100})`);
 
-    const horizontalMargin = 20;
-    const verticalMargin = 20;
-    const labelSpace = 200;
-    const randomWidth = Math.max(0, mapWidth - labelSpace - horizontalMargin * 2);
-    const randomHeight = Math.max(0, mapHeight - verticalMargin * 2);
-
-    // Scatter chapters across the viewport on each load.
+    // First scan for the maximum level and the chapter count of each subject per level
+    let maxLevel = 0, subjectLevelCounts = {};
     for (const id in chapters) {
         const chapter = chapters[id];
-        const x = horizontalMargin + Math.random() * randomWidth;
-        const y = verticalMargin + Math.random() * randomHeight;
-        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        if (chapter.level > maxLevel)
+            maxLevel = chapter.level;
+
+        if (!subjectLevelCounts[chapter.subject])
+            subjectLevelCounts[chapter.subject] = {};
+
+        const levelCounts = subjectLevelCounts[chapter.subject];
+        levelCounts[chapter.level] = (levelCounts[chapter.level] || 0) + 1;
+    }
+
+    // Allocate each subject an angle based on its largest chapter count at one level.
+    const subjectAngleWeights = {};
+    for (const subject in subjectLevelCounts) {
+        subjectAngleWeights[subject] = Math.max(...Object.values(subjectLevelCounts[subject]));
+    }
+
+    // Allocate each level a radial width based on its total chapter count across subjects.
+    const levelWeights = [];
+    for (let level = 0; level <= maxLevel; level++) {
+        levelWeights[level] = Object.values(subjectLevelCounts).reduce((total, levelCounts) => total + (levelCounts[level] || 0), 0);
+    }
+    const totalLevelWeight = levelWeights.reduce((sum, weight) => sum + weight, 0);
+    const levelRadii = [0];
+    for (let level = maxLevel; level >= 0; level--) {
+        levelRadii.push(levelRadii[levelRadii.length - 1] + maxLength * levelWeights[level] / totalLevelWeight);
+    }
+    levelRadii[levelRadii.length - 1] = maxLength;
+
+    // Draw background circles for levels
+    for (let i = 1; i < levelRadii.length; i++) {
+        let circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", centreOffset);
+        circle.setAttribute("cy", centreOffset);
+        circle.setAttribute("r", levelRadii[i]);
+        circle.classList.add('background');
+        svgLine.appendChild(circle);
+    }
+
+    // Find the sum to calculate the angle for each subject
+    // this way we can distribute the subjects evenly
+    let subjectIndexSum = 0;
+    for (const subject in subjectAngleWeights)
+        subjectIndexSum += subjectAngleWeights[subject];
+
+    // Second scan for each chapter to draw visual
+    let curSubject = '', curSubjectIndex = 0, curSubjectAngle = 0, nextSubjectAngle = 0;
+    for (const id in chapters) {
+        // If the subject changes, draw a line to separate the subjects
+        if (curSubject != chapters[id].subject) {
+            curSubjectIndex += subjectAngleWeights[curSubject] || 0;
+            curSubject = chapters[id].subject;
+            curSubjectAngle = (Math.PI / 2) * (curSubjectIndex / subjectIndexSum);
+            nextSubjectAngle = (Math.PI / 2) * ((curSubjectIndex + subjectAngleWeights[curSubject]) / subjectIndexSum);
+
+            if (curSubjectAngle != 0) {
+                // Skip the first line, which is the top line, for artistic purposes
+                let line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", centreOffset);
+                line.setAttribute("y1", centreOffset);
+                // Make the line longer than the circle to make sure it covers the entire square
+                line.setAttribute("x2", (maxLength + 500) * Math.cos(curSubjectAngle) + centreOffset);
+                line.setAttribute("y2", (maxLength + 500) * Math.sin(curSubjectAngle) + centreOffset);
+                line.classList.add('background');
+                svgLine.appendChild(line);
+            }
+
+            // Draw the subject name in the middle of the angle
+            let text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            const outerLevelMidpoint = (levelRadii[maxLevel] + levelRadii[maxLevel + 1]) / 2;
+            text.setAttribute("x", outerLevelMidpoint * Math.cos((curSubjectAngle + nextSubjectAngle) / 2));
+            text.setAttribute("y", outerLevelMidpoint * Math.sin((curSubjectAngle + nextSubjectAngle) / 2));
+            text.setAttribute("text-anchor", "middle");
+            text.classList.add('subject');
+            text.textContent = curSubject;
+            svgText.appendChild(text);
+        }
+
+        const chapter = chapters[id];
+        let dot = document.createElementNS("http://www.w3.org/2000/svg", "circle"),
+            angle = curSubjectAngle + Math.random() * (nextSubjectAngle - curSubjectAngle), // Randomize the angle a bit to avoid overlap
+            levelIndex = maxLevel - chapter.level,
+            levelInnerRadius = levelRadii[levelIndex],
+            levelWidth = levelRadii[levelIndex + 1] - levelInnerRadius,
+            length = levelInnerRadius + Math.random() * 0.8 * levelWidth; // Randomize the position a bit to avoid overlap
+        let x = length * Math.cos(angle) + centreOffset,
+            y = length * Math.sin(angle) + centreOffset;
 
         dot.setAttribute("cx", x);
         dot.setAttribute("cy", y);
@@ -277,27 +329,15 @@
         dot.setAttribute("prerequisites", chapter.prerequisites.join(","));
         dot.setAttribute("onclick", "viewTree(this); viewLeaves(this.id, 1);");
         dot.setAttribute("title", id);
-        dot.classList.add('chapter');
         svgDot.appendChild(dot);
 
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        let text = document.createElementNS("http://www.w3.org/2000/svg", "text");
         text.setAttribute("x", x + 15);
         text.setAttribute("y", y + 2.5);
         text.setAttribute("for", id);
-        text.textContent = id.split('-').join(' ');
+        text.textContent = id.split('-').slice(1).join(' '); // Remove the subject from the text
         svgText.appendChild(text);
-
-        const levelText = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        levelText.setAttribute("x", x);
-        levelText.setAttribute("y", y);
-        levelText.setAttribute("for", id);
-        levelText.classList.add('level-number');
-        levelText.textContent = chapter.level;
-        svgLevelText.appendChild(levelText);
     }
-
-    // Keep the legend visible above randomly placed chapters.
-    svg.appendChild(svgLegend);
 
     // Third scan for each chapter to draw lines between prerequisites
     for (const id in chapters) viewLeaves(id, 0);
