@@ -261,14 +261,9 @@
 
     <div class="map-layout">
         <aside class="chapter-panel">
-            <p>In the following table, you can see the list of all chapters. Click on the "〇" button to view the prerequisite tree for each chapter. Think of this like a tech tree in video games because learning builds upon previous knowledge.</p>
-            <ul>
-                <li>⬤ - the current chapter</li>
-                <li>▲ - chapters that are required by the current chapter</li>
-                <li>▼ - chapters that require the current chapter</li>
-                <li>〇 - irrelevant chapters</li>
-            </ul>
-            <table id="navLevels"></table>
+            <table id="navLevels">
+                <tbody id="navLevelRows"></tbody>
+            </table>
         </aside>
         <div id="mapPanel" class="map-panel">
             <svg width="600" height="600">
@@ -291,18 +286,18 @@
 <script src="{{ site.url }}/level.js"></script>
 <script>
     // Output result as table, with each row is a level
-    const table = document.getElementById('navLevels');
+    const tableBody = document.getElementById('navLevelRows');
     let currentLevel = -1;
     sortedChapters.forEach(chapter => {
         const level = chapters[chapter].level;
         if (level !== currentLevel) {
             currentLevel = level;
-            table.innerHTML += `<tr><th colspan="4">Level ${level}</th></tr>`;
+            tableBody.insertAdjacentHTML('beforeend', `<tr><th colspan="4">Level ${level}</th></tr>`);
         }
 
         let link = chapter.replace('-', '/');
 
-        table.innerHTML += `<tr id="nav-${chapter}" prerequisites="${chapters[chapter].prerequisites.join(',')}">
+        tableBody.insertAdjacentHTML('beforeend', `<tr id="nav-${chapter}" prerequisites="${chapters[chapter].prerequisites.join(',')}">
             <td><button onclick="viewTableTree(this, true); viewTableLeaves('${chapter}'); if (!syncingFromMap) { clearMapSelection(); selectMapNode(document.getElementById('${chapter}')); }">〇</button></td>
             <td>${chapter}</td>
             ${chapters[chapter].draft ?
@@ -312,7 +307,7 @@
                 : `<td><a href="{{ site.url }}/${link}">Excerpt</a></td>
                     <td><a href="{{ site.url }}/full#${chapter}">Full</a></td>`
             }
-        </tr>`;
+        </tr>`);
     });
 
     let syncingFromMap = false;
@@ -333,29 +328,28 @@
 
         if (firstCall) {
             document.querySelectorAll('#navLevels tr[id]').forEach(row => {
-                row.style.opacity = '0.1';
+                row.querySelector('button').style.color = '';
                 row.querySelector('button').innerText = '〇';
             });
 
+            curRow.querySelector('button').style.color = 'var(--color-bright)';
             curRow.querySelector('button').innerText = '⬤';
         }
 
         prerequisites.forEach(prereq => {
             const row = document.getElementById(`nav-${prereq}`);
             if (row) {
-                row.style.opacity = '1';
+                row.querySelector('button').style.color = 'var(--color-bright)';
                 row.querySelector('button').innerText = '▲';
                 viewTableTree(row.querySelector('button'));
             }
         });
-
-        curRow.style.opacity = '1';
     }
 
     function viewTableLeaves(chapterId) {
         document.querySelectorAll('#navLevels tr[id]').forEach(row => {
             if (row.getAttribute('prerequisites').split(',').includes(chapterId)) {
-                row.style.opacity = '1';
+                row.querySelector('button').style.color = 'var(--color-bright)';
                 row.querySelector('button').innerText = '▼';
                 viewTableLeaves(row.id.slice(4));
             }
